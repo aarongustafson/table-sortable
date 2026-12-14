@@ -3,9 +3,27 @@ import { test, expect } from '@playwright/test';
 import { expectNativeFocus } from './demo-fixture.js';
 
 test.beforeEach(async ({ page }) => {
+	await page.addInitScript(() =>
+		localStorage.setItem('web-component-demo-tabs', 'off'),
+	);
 	await page.route(
 		'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/**',
 		(route) => route.abort(),
+	);
+	await page.route(
+		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.2.0/**',
+		async (route) => {
+			const name = new URL(route.request().url()).pathname
+				.split('/')
+				.at(-1);
+			expect(['define.js', 'tabbed-interface.js']).toContain(name);
+			await route.fulfill({
+				contentType: 'text/javascript',
+				body: await read(
+					`node_modules/@aarongustafson/tabbed-interface/${name}`,
+				),
+			});
+		},
 	);
 });
 
@@ -159,6 +177,10 @@ async function demo(page, name = 'index.html') {
 		}),
 	);
 	await page.goto(`/demo/${name}`);
+	await expect(page.locator('[data-demo-tabs]').first()).toHaveAttribute(
+		'data-layout',
+		'linear',
+	);
 	await expect(
 		page.locator('table-sortable').first().getByRole('button').first(),
 	).toBeVisible();
@@ -443,12 +465,16 @@ for (const fontSize of [100, 200]) {
 					padding: style.paddingTop,
 					widthGap: b.width - a.width,
 					heightGap: b.height - a.height,
+					topGap: Math.abs(a.top - b.top),
+					bottomGap: Math.abs(b.bottom - a.bottom),
 					contentOverflow: button.scrollHeight - button.clientHeight,
 				};
 			});
 			expect(geometry.padding).toBe('0px');
 			expect(geometry.widthGap).toBeLessThanOrEqual(2);
 			expect(geometry.heightGap).toBeLessThanOrEqual(2);
+			expect(geometry.topGap).toBeLessThanOrEqual(1);
+			expect(geometry.bottomGap).toBeLessThanOrEqual(1);
 			expect(geometry.contentOverflow).toBeLessThanOrEqual(1);
 			await button.click({ position: { x: 2, y: 2 } });
 			await expect(button.locator('..')).toHaveAttribute(
@@ -539,7 +565,10 @@ test('group membership, inline keys and localized state descriptions survive sor
 		await names.locator('tbody [data-sort-as]').allTextContents(),
 	).toEqual(['Anderson', 'Brown', 'Smith', 'Zhang']);
 	const french = page.locator('table-sortable[label-sortable]');
-	await expect(french).toHaveAttribute('lang', 'fr');
+	await expect(french.locator('..')).toHaveAttribute('lang', 'fr');
+	expect(
+		await french.evaluate((element) => element.closest('[lang]').lang),
+	).toBe('fr');
 	const age = french.getByRole('button', { name: 'Âge', exact: true });
 	await expect(age).toHaveAccessibleDescription(
 		'Cliquer pour trier par ordre croissant',
@@ -632,9 +661,18 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 	}) => {
 		await demo(page, name);
 		for (const pair of await page.locator('.code-demo-pair').all()) {
-			await expect(pair.locator(':scope > *')).toHaveCount(2);
-			await expect(pair.locator(':scope > micro-lighter')).toHaveCount(1);
-			await expect(pair.locator(':scope > .demo')).toHaveCount(1);
+			await expect(pair.locator(':scope > *')).toHaveCount(1);
+			const shell = pair.locator(
+				':scope > tabbed-interface[data-demo-tabs]',
+			);
+			await expect(shell).toHaveCount(1);
+			await expect(
+				shell.locator(':scope > :is(micro-lighter, .demo)'),
+			).toHaveCount(2);
+			await expect(shell.locator(':scope > micro-lighter')).toHaveCount(
+				1,
+			);
+			await expect(shell.locator(':scope > .demo')).toHaveCount(1);
 		}
 		for (const width of [1400, 1024, 768, 320]) {
 			await page.setViewportSize({ width, height: 900 });

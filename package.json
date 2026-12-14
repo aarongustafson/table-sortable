@@ -73,6 +73,7 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.64.0",
+		"@aarongustafson/tabbed-interface": "3.2.0",
 		"@open-wc/eslint-config": "^13.1.0",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/user-event": "^14.6.7",

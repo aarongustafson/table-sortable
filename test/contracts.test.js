@@ -82,3 +82,18 @@ it('renders a complete three-column CSS property reference', async () => {
 	).toContain('--table-sortable-indicator-asc');
 	for (const row of table.rows) expect(row).toHaveLength(3);
 });
+
+it('keeps the French snippet language separate from syntax and English controls', async () => {
+	const template = document.createElement('template');
+	template.innerHTML = await read('../demo/index.html');
+	const example = template.content.querySelector('#french-table');
+	const pre = example.querySelector('pre');
+	expect(pre.getAttribute('lang')).toBe('fr');
+	expect(pre.getAttribute('data-language')).toBe('html');
+	expect(pre.closest('micro-lighter').hasAttribute('lang')).toBe(false);
+	expect(pre.textContent).not.toMatch(/\blang=/);
+	expect(example.querySelector('.demo').getAttribute('lang')).toBe('fr');
+	expect(example.querySelector('table-sortable').hasAttribute('lang')).toBe(
+		false,
+	);
+});
