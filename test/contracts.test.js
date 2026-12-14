@@ -31,7 +31,10 @@ it('describes the real host properties, indicator hooks and registration exports
 			component.members.find((entry) => entry.name === property).type
 				.text,
 		).toBe('string | null');
-		expect(types).toContain(`${property}: string | null`);
+		expect(types).toContain(`get ${property}(): string | null`);
+		expect(types).toContain(
+			`set ${property}(value: string | null | undefined)`,
+		);
 	}
 	expect(component.cssProperties.map((entry) => entry.name)).toEqual([
 		'--table-sortable-indicator-asc',
@@ -52,6 +55,16 @@ it('describes the real host properties, indicator hooks and registration exports
 it('does not replace package documentation with a README filename override', async () => {
 	const manifest = JSON.parse(await read('../custom-elements.json'));
 	expect(manifest).not.toHaveProperty('readme');
+});
+
+it('keeps package funding in sync with the root lock metadata', async () => {
+	const pkg = JSON.parse(await read('../package.json'));
+	const lock = JSON.parse(await read('../package-lock.json'));
+	expect(pkg.funding).toEqual({
+		type: 'github',
+		url: 'https://github.com/sponsors/aarongustafson',
+	});
+	expect(lock.packages[''].funding).toEqual(pkg.funding);
 });
 
 it('renders a complete three-column CSS property reference', async () => {

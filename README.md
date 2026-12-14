@@ -294,7 +294,11 @@ but other body attributes don’t.
 
 ## Events
 
-The component dispatches a bubbling event on the host after sorting:
+The component dispatches one event on the host after each click, Enter, or
+Space activation commits the row order and ARIA state. It bubbles, isn’t
+composed, and isn’t cancelable. Initialization, reconnection, and label
+changes don’t emit it. Native button click and keyboard events remain
+available.
 
 | Event                 | Description              | Detail                                                              |
 | --------------------- | ------------------------ | ------------------------------------------------------------------- |
@@ -328,11 +332,27 @@ The component supports attributes for customizing sortable-button descriptions:
 | `label-ascending`  | Accessible description when sorted ascending         | "sorted ascending. Click to sort descending" |
 | `label-descending` | Accessible description when sorted descending        | "sorted descending. Click to sort ascending" |
 
-Set labels before initialization. The reflected properties are
-`labelSortable`, `labelAscending`, and `labelDescending`; each reads as
-`string | null`. Assigning `null`, `undefined`, or `''` removes the attribute.
-Missing or empty attributes use the English defaults above. Later attribute
-or property changes don’t update the descriptions already rendered.
+The matching reflected properties are `labelSortable`, `labelAscending`, and
+`labelDescending`. Each getter returns the authored attribute string, or
+`null` when absent—not the effective description. An authored empty attribute
+reads as `''`. Missing or empty attributes use the English defaults above.
+Assigning `null`, `undefined`, or `''` removes the attribute; other values
+are converted to strings. Whitespace-only strings are preserved.
+
+Change attributes or properties at any time. Connected descriptions update
+in place without replacing buttons, changing focus, resetting sorting, or
+emitting a sort event. Labels are plain text, not HTML. `lang` keeps its
+native meaning; it doesn’t select translations.
+
+Properties assigned before definition replay through the setters immediately
+when the element upgrades, including a detached `customElements.upgrade()`.
+Later detached assignments still reflect to attributes. Detached hosts don’t
+enhance markup or emit sort events; their current labels apply on connection.
+Disconnecting cancels pending initialization and removes button listeners.
+Reconnecting the same table restores listeners and labels, preserving unchanged
+header controls and their current sort state. New or replaced headers receive
+sort buttons and descriptions; a removed column group is recreated. The component
+doesn’t watch for structural changes while connected.
 
 Cell keys (`data-sort-value` and `data-sort-as`) and row/body groups
 (`data-table-sort-group`) belong on the nested table markup, not on the host.
@@ -514,6 +534,16 @@ The demo’s optional `:has()`, color mixing, and SVG masks have readable
 fallbacks; test the styles and indicators in the browsers you support.
 
 ## Development
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 ```bash
 # Install dependencies

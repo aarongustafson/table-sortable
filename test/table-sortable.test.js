@@ -1028,6 +1028,159 @@ describe('TableSortableElement', () => {
 			);
 			expect(description.textContent).toBe('trié décroissant');
 		});
+
+		it('updates descriptions in place without sorting, replacing controls, or losing focus', () => {
+			const button = element.querySelector('thead th button');
+			button.click();
+			button.focus();
+			const rows = [...element.querySelectorAll('tbody tr')];
+			const descriptions = [
+				...element.querySelectorAll('.table-sortable-description'),
+			];
+			const handler = vi.fn();
+			element.addEventListener('table-sortable:sort', handler);
+
+			element.labelSortable = '<img src=x onerror=alert(1)>';
+			element.setAttribute('label-ascending', 'Croissant');
+			element.labelDescending = 'Décroissant';
+
+			expect(descriptions.map((node) => node.textContent)).toEqual([
+				'<img src=x onerror=alert(1)>',
+				'Croissant',
+				'Décroissant',
+			]);
+			expect(element.querySelector('img')).toBeNull();
+			expect(element.querySelector('thead th button')).toBe(button);
+			expect(document.activeElement).toBe(button);
+			expect(element.querySelector('th').getAttribute('aria-sort')).toBe(
+				'ascending',
+			);
+			expect([...element.querySelectorAll('tbody tr')]).toEqual(rows);
+			expect(handler).not.toHaveBeenCalled();
+		});
+
+		it('keeps authored getters and existing empty/null fallback semantics for live labels', () => {
+			const descriptions = element.querySelectorAll(
+				'.table-sortable-description',
+			);
+			element.setAttribute('label-sortable', '');
+			element.labelAscending = null;
+			element.labelDescending = '';
+
+			expect(element.labelSortable).toBe('');
+			expect(element.labelAscending).toBeNull();
+			expect(element.labelDescending).toBeNull();
+			expect([...descriptions].map((node) => node.textContent)).toEqual([
+				'Click to sort ascending',
+				'sorted ascending. Click to sort descending',
+				'sorted descending. Click to sort ascending',
+			]);
+		});
+
+		it('reconnects without rebuilding or resetting sorting and applies detached label changes', async () => {
+			const button = element.querySelector('thead th button');
+			button.click();
+			const description = element.querySelector(
+				`#${button.getAttribute('aria-describedby')}`,
+			);
+			const handler = vi.fn();
+			element.addEventListener('table-sortable:sort', handler);
+
+			for (let i = 0; i < 2; i++) {
+				element.remove();
+				element.labelAscending = `Ascending ${i}`;
+				expect(description.textContent).not.toBe(`Ascending ${i}`);
+				button.click();
+				expect(handler).not.toHaveBeenCalled();
+				document.body.appendChild(element);
+				await waitForComponent();
+				expect(element.querySelector('thead th button')).toBe(button);
+				expect(button.textContent).toBe('Name');
+				expect(
+					element.querySelector('th').getAttribute('aria-sort'),
+				).toBe('ascending');
+				expect(description.textContent).toBe(`Ascending ${i}`);
+				expect(
+					element.querySelectorAll('.table-sortable-description'),
+				).toHaveLength(3);
+			}
+
+			button.click();
+			expect(handler).toHaveBeenCalledTimes(1);
+			expect(handler.mock.calls[0][0].detail.direction).toBe('desc');
+		});
+
+		it.each(['replace thead', 'append header'])(
+			'reconciles detached structure changes on the same table: %s',
+			async (change) => {
+				const table = element.querySelector('table');
+				const originalButton = table.querySelector('th button');
+				originalButton.click();
+				originalButton.click();
+				const rows = [...table.querySelectorAll('tbody tr')];
+				const handler = vi.fn();
+				element.addEventListener('table-sortable:sort', handler);
+				element.remove();
+
+				if (change === 'replace thead') {
+					const thead = document.createElement('thead');
+					thead.innerHTML = '<tr><th>Name</th></tr>';
+					table.querySelector('thead').replaceWith(thead);
+				} else {
+					const header = document.createElement('th');
+					header.textContent = 'City';
+					table.querySelector('thead tr').append(header);
+					for (const row of rows) {
+						const cell = document.createElement('td');
+						cell.textContent =
+							row.firstElementChild.textContent === 'Alice'
+								? 'Athens'
+								: 'Zurich';
+						row.append(cell);
+					}
+				}
+				table.querySelector('colgroup').remove();
+
+				document.body.append(element);
+				await waitForComponent();
+
+				expect(element.querySelector('table')).toBe(table);
+				expect([...table.querySelectorAll('tbody tr')]).toEqual(rows);
+				expect(handler).not.toHaveBeenCalled();
+				const headers = [...table.querySelectorAll('thead th')];
+				for (const header of headers) {
+					expect(header.querySelectorAll('button')).toHaveLength(1);
+					const button = header.querySelector('button');
+					expect(
+						element.querySelector(
+							`#${button.getAttribute('aria-describedby')}`,
+						),
+					).not.toBeNull();
+				}
+				expect(
+					table.querySelectorAll('.table-sortable-description'),
+				).toHaveLength(3);
+				expect(table.querySelectorAll('col')).toHaveLength(
+					headers.length,
+				);
+				if (change === 'append header') {
+					expect(headers[0].querySelector('button')).toBe(
+						originalButton,
+					);
+					expect(headers[0].getAttribute('aria-sort')).toBe(
+						'descending',
+					);
+					expect(originalButton.textContent).toBe('Name');
+				}
+
+				headers.at(-1).querySelector('button').click();
+				expect(handler).toHaveBeenCalledTimes(1);
+				expect(handler.mock.calls[0][0].detail.direction).toBe('asc');
+				expect(table.querySelector('tbody td').textContent).toBe(
+					'Alice',
+				);
+			},
+		);
 	});
 
 	describe('Cleanup', () => {
@@ -1054,7 +1207,7 @@ describe('TableSortableElement', () => {
 			const nameLink = element.querySelector('thead th button');
 			nameLink.click();
 
-			// Event should still fire (it's on the element), but this confirms cleanup happened
+			expect(handler).not.toHaveBeenCalled();
 			expect(element.parentNode).toBeNull();
 		});
 	});
