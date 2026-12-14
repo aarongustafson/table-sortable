@@ -9,6 +9,10 @@
 	],
 	"author": "Aaron Gustafson <aaron@easy-designs.net> (https://www.aaron-gustafson.com/)",
 	"license": "MIT",
+	"funding": {
+		"type": "github",
+		"url": "https://github.com/sponsors/aarongustafson"
+	},
 	"homepage": "https://github.com/aarongustafson/table-sortable#readme",
 	"repository": {
 		"type": "git",
@@ -28,8 +32,8 @@
 			"import": "./index.js"
 		},
 		"./table-sortable.js": {
-			"import": "./table-sortable.js",
-			"types": "./table-sortable.d.ts"
+			"types": "./table-sortable.d.ts",
+			"import": "./table-sortable.js"
 		},
 		"./define.js": {
 			"types": "./define.d.ts",
@@ -69,6 +73,7 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.64.0",
+		"@aarongustafson/tabbed-interface": "3.2.0",
 		"@open-wc/eslint-config": "^13.1.0",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/user-event": "^14.6.7",

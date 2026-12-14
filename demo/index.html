@@ -33,6 +33,36 @@
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 
 		<main id="main" tabindex="-1">
@@ -76,16 +106,18 @@
 						need to preserve in those headers.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Employee directory HTML"
-								tabindex="0"
-							><code><mark>&lt;script type="module" src="../define.js"&gt;&lt;/script&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Employee directory HTML"
+									tabindex="0"
+								><code><mark>&lt;script type="module" src="../define.js"&gt;&lt;/script&gt;</mark>
 
 <mark>&lt;table-sortable
   tabindex="0" role="region" aria-label="Employee table"&gt;</mark>
@@ -133,60 +165,62 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<table-sortable
-								tabindex="0"
-								role="region"
-								aria-label="Employee table"
-							>
-								<table>
-									<caption>
-										Employee directory
-									</caption>
-									<thead>
-										<tr>
-											<th>Name</th>
-											<th>Age</th>
-											<th>City</th>
-											<th>Occupation</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>Charlie Brown</td>
-											<td>35</td>
-											<td>New York</td>
-											<td>Designer</td>
-										</tr>
-										<tr>
-											<td>Alice Cooper</td>
-											<td>28</td>
-											<td>Boston</td>
-											<td>Developer</td>
-										</tr>
-										<tr>
-											<td>Bob Dylan</td>
-											<td>42</td>
-											<td>Chicago</td>
-											<td>Manager</td>
-										</tr>
-										<tr>
-											<td>Diana Prince</td>
-											<td>31</td>
-											<td>Seattle</td>
-											<td>Engineer</td>
-										</tr>
-										<tr>
-											<td>Eve Anderson</td>
-											<td>26</td>
-											<td>Portland</td>
-											<td>Designer</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<table-sortable
+									tabindex="0"
+									role="region"
+									aria-label="Employee table"
+								>
+									<table>
+										<caption>
+											Employee directory
+										</caption>
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Age</th>
+												<th>City</th>
+												<th>Occupation</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>Charlie Brown</td>
+												<td>35</td>
+												<td>New York</td>
+												<td>Designer</td>
+											</tr>
+											<tr>
+												<td>Alice Cooper</td>
+												<td>28</td>
+												<td>Boston</td>
+												<td>Developer</td>
+											</tr>
+											<tr>
+												<td>Bob Dylan</td>
+												<td>42</td>
+												<td>Chicago</td>
+												<td>Manager</td>
+											</tr>
+											<tr>
+												<td>Diana Prince</td>
+												<td>31</td>
+												<td>Seattle</td>
+												<td>Engineer</td>
+											</tr>
+											<tr>
+												<td>Eve Anderson</td>
+												<td>26</td>
+												<td>Portland</td>
+												<td>Designer</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+							</div>
+						</tabbed-interface>
 					</div>
 					<p class="note">
 						The caption names the table; the named, focusable region
@@ -211,87 +245,97 @@
 				<div class="demo-section" id="product-pricing">
 					<h3>Product Pricing with Custom Keys</h3>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Product Pricing with Custom Keys code 2"
-								tabindex="0"
-							><code>&lt;tr&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Product Pricing with Custom Keys code 2"
+									tabindex="0"
+								><code>&lt;tr&gt;
   &lt;td <mark>data-sort-value="WIDGET-B"</mark>&gt;Widget B (Premium)&lt;/td&gt;
   &lt;td&gt;WDG-002&lt;/td&gt;
   &lt;td <mark>data-sort-value="50"</mark>&gt;$50.00&lt;/td&gt;
   &lt;td <mark>data-sort-value="15"</mark>&gt;Low (15)&lt;/td&gt;
 &lt;/tr&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<table-sortable
-								tabindex="0"
-								role="region"
-								aria-label="Product table"
-							>
-								<table>
-									<caption>
-										Product pricing and stock
-									</caption>
-									<thead>
-										<tr>
-											<th>Product</th>
-											<th>SKU</th>
-											<th>Price</th>
-											<th>Stock</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td data-sort-value="WIDGET-B">
-												Widget B (Premium)
-											</td>
-											<td>WDG-002</td>
-											<td data-sort-value="50">$50.00</td>
-											<td data-sort-value="15">
-												Low (15)
-											</td>
-										</tr>
-										<tr>
-											<td data-sort-value="WIDGET-A">
-												Widget A (Basic)
-											</td>
-											<td>WDG-001</td>
-											<td data-sort-value="30">$30.00</td>
-											<td data-sort-value="100">
-												High (100)
-											</td>
-										</tr>
-										<tr>
-											<td data-sort-value="WIDGET-C">
-												Widget C (Deluxe)
-											</td>
-											<td>WDG-003</td>
-											<td data-sort-value="100">
-												$100.00
-											</td>
-											<td data-sort-value="5">
-												Very Low (5)
-											</td>
-										</tr>
-										<tr>
-											<td data-sort-value="GADGET-A">
-												Gadget A (Standard)
-											</td>
-											<td>GDG-001</td>
-											<td data-sort-value="75">$75.00</td>
-											<td data-sort-value="50">
-												Medium (50)
-											</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<table-sortable
+									tabindex="0"
+									role="region"
+									aria-label="Product table"
+								>
+									<table>
+										<caption>
+											Product pricing and stock
+										</caption>
+										<thead>
+											<tr>
+												<th>Product</th>
+												<th>SKU</th>
+												<th>Price</th>
+												<th>Stock</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td data-sort-value="WIDGET-B">
+													Widget B (Premium)
+												</td>
+												<td>WDG-002</td>
+												<td data-sort-value="50">
+													$50.00
+												</td>
+												<td data-sort-value="15">
+													Low (15)
+												</td>
+											</tr>
+											<tr>
+												<td data-sort-value="WIDGET-A">
+													Widget A (Basic)
+												</td>
+												<td>WDG-001</td>
+												<td data-sort-value="30">
+													$30.00
+												</td>
+												<td data-sort-value="100">
+													High (100)
+												</td>
+											</tr>
+											<tr>
+												<td data-sort-value="WIDGET-C">
+													Widget C (Deluxe)
+												</td>
+												<td>WDG-003</td>
+												<td data-sort-value="100">
+													$100.00
+												</td>
+												<td data-sort-value="5">
+													Very Low (5)
+												</td>
+											</tr>
+											<tr>
+												<td data-sort-value="GADGET-A">
+													Gadget A (Standard)
+												</td>
+												<td>GDG-001</td>
+												<td data-sort-value="75">
+													$75.00
+												</td>
+												<td data-sort-value="50">
+													Medium (50)
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+							</div>
+						</tabbed-interface>
 					</div>
 					<div class="note">
 						The “Price” and “Stock” columns use
@@ -315,75 +359,87 @@
 				<div class="demo-section" id="sort-by-last-name">
 					<h3>Sorting by Last Name</h3>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Sorting by Last Name code 3"
-								tabindex="0"
-							><code>&lt;td&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Sorting by Last Name code 3"
+									tabindex="0"
+								><code>&lt;td&gt;
   John &lt;span <mark>data-sort-as</mark>&gt;Smith&lt;/span&gt;
 &lt;/td&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<table-sortable
-								tabindex="0"
-								role="region"
-								aria-label="Staff table"
-							>
-								<table>
-									<caption>
-										Staff contact details
-									</caption>
-									<thead>
-										<tr>
-											<th>Full Name</th>
-											<th>Email</th>
-											<th>Department</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>
-												John
-												<span data-sort-as>Smith</span>
-											</td>
-											<td>john.smith@example.com</td>
-											<td>Engineering</td>
-										</tr>
-										<tr>
-											<td>
-												Emily
-												<span data-sort-as
-													>Anderson</span
-												>
-											</td>
-											<td>emily.anderson@example.com</td>
-											<td>Marketing</td>
-										</tr>
-										<tr>
-											<td>
-												Wei
-												<span data-sort-as>Zhang</span>
-											</td>
-											<td>wei.zhang@example.com</td>
-											<td>Design</td>
-										</tr>
-										<tr>
-											<td>
-												Sarah
-												<span data-sort-as>Brown</span>
-											</td>
-											<td>sarah.brown@example.com</td>
-											<td>Sales</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<table-sortable
+									tabindex="0"
+									role="region"
+									aria-label="Staff table"
+								>
+									<table>
+										<caption>
+											Staff contact details
+										</caption>
+										<thead>
+											<tr>
+												<th>Full Name</th>
+												<th>Email</th>
+												<th>Department</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>
+													John
+													<span data-sort-as
+														>Smith</span
+													>
+												</td>
+												<td>john.smith@example.com</td>
+												<td>Engineering</td>
+											</tr>
+											<tr>
+												<td>
+													Emily
+													<span data-sort-as
+														>Anderson</span
+													>
+												</td>
+												<td>
+													emily.anderson@example.com
+												</td>
+												<td>Marketing</td>
+											</tr>
+											<tr>
+												<td>
+													Wei
+													<span data-sort-as
+														>Zhang</span
+													>
+												</td>
+												<td>wei.zhang@example.com</td>
+												<td>Design</td>
+											</tr>
+											<tr>
+												<td>
+													Sarah
+													<span data-sort-as
+														>Brown</span
+													>
+												</td>
+												<td>sarah.brown@example.com</td>
+												<td>Sales</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+							</div>
+						</tabbed-interface>
 					</div>
 					<div class="note">
 						The name column compares the marked last name first,
@@ -413,16 +469,18 @@
 						before and after sorting.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Department-Grouped Employee List code 4"
-								tabindex="0"
-							><code>&lt;tbody&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Department-Grouped Employee List code 4"
+									tabindex="0"
+								><code>&lt;tbody&gt;
   &lt;tr <mark>data-table-sort-group="engineering"</mark>&gt;
     &lt;td&gt;Charlie Brown &lt;span class="grouped-indicator"&gt;(Engineering)&lt;/span&gt;&lt;/td&gt;
     &lt;td&gt;85&lt;/td&gt;
@@ -439,109 +497,127 @@
     &lt;td&gt;Active&lt;/td&gt;
   &lt;/tr&gt;
 &lt;/tbody&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<table-sortable
-								tabindex="0"
-								role="region"
-								aria-label="Department table"
-							>
-								<table class="grouped-table">
-									<caption>
-										Employee scores by department
-									</caption>
-									<thead>
-										<tr>
-											<th>Name</th>
-											<th>Score</th>
-											<th>Status</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr data-table-sort-group="engineering">
-											<td>
-												Charlie Brown
-												<span class="grouped-indicator"
-													>(Engineering)</span
-												>
-											</td>
-											<td>85</td>
-											<td>Active</td>
-										</tr>
-										<tr data-table-sort-group="engineering">
-											<td>
-												Frank Miller
-												<span class="grouped-indicator"
-													>(Engineering)</span
-												>
-											</td>
-											<td>88</td>
-											<td>On Leave</td>
-										</tr>
-										<tr data-table-sort-group="engineering">
-											<td>
-												Eve Adams
-												<span class="grouped-indicator"
-													>(Engineering)</span
-												>
-											</td>
-											<td>76</td>
-											<td>Inactive</td>
-										</tr>
-										<tr data-table-sort-group="design">
-											<td>
-												Alice Cooper
-												<span class="grouped-indicator"
-													>(Design)</span
-												>
-											</td>
-											<td>92</td>
-											<td>Active</td>
-										</tr>
-										<tr data-table-sort-group="design">
-											<td>
-												Grace Hopper
-												<span class="grouped-indicator"
-													>(Design)</span
-												>
-											</td>
-											<td>98</td>
-											<td>Active</td>
-										</tr>
-										<tr data-table-sort-group="sales">
-											<td>
-												Bob Dylan
-												<span class="grouped-indicator"
-													>(Sales)</span
-												>
-											</td>
-											<td>78</td>
-											<td>Active</td>
-										</tr>
-										<tr data-table-sort-group="sales">
-											<td>
-												Henry Ford
-												<span class="grouped-indicator"
-													>(Sales)</span
-												>
-											</td>
-											<td>84</td>
-											<td>Active</td>
-										</tr>
-										<tr data-table-sort-group="marketing">
-											<td>
-												Diana Prince
-												<span class="grouped-indicator"
-													>(Marketing)</span
-												>
-											</td>
-											<td>95</td>
-											<td>Active</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<table-sortable
+									tabindex="0"
+									role="region"
+									aria-label="Department table"
+								>
+									<table class="grouped-table">
+										<caption>
+											Employee scores by department
+										</caption>
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Score</th>
+												<th>Status</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr
+												data-table-sort-group="engineering"
+											>
+												<td>
+													Charlie Brown
+													<span
+														class="grouped-indicator"
+														>(Engineering)</span
+													>
+												</td>
+												<td>85</td>
+												<td>Active</td>
+											</tr>
+											<tr
+												data-table-sort-group="engineering"
+											>
+												<td>
+													Frank Miller
+													<span
+														class="grouped-indicator"
+														>(Engineering)</span
+													>
+												</td>
+												<td>88</td>
+												<td>On Leave</td>
+											</tr>
+											<tr
+												data-table-sort-group="engineering"
+											>
+												<td>
+													Eve Adams
+													<span
+														class="grouped-indicator"
+														>(Engineering)</span
+													>
+												</td>
+												<td>76</td>
+												<td>Inactive</td>
+											</tr>
+											<tr data-table-sort-group="design">
+												<td>
+													Alice Cooper
+													<span
+														class="grouped-indicator"
+														>(Design)</span
+													>
+												</td>
+												<td>92</td>
+												<td>Active</td>
+											</tr>
+											<tr data-table-sort-group="design">
+												<td>
+													Grace Hopper
+													<span
+														class="grouped-indicator"
+														>(Design)</span
+													>
+												</td>
+												<td>98</td>
+												<td>Active</td>
+											</tr>
+											<tr data-table-sort-group="sales">
+												<td>
+													Bob Dylan
+													<span
+														class="grouped-indicator"
+														>(Sales)</span
+													>
+												</td>
+												<td>78</td>
+												<td>Active</td>
+											</tr>
+											<tr data-table-sort-group="sales">
+												<td>
+													Henry Ford
+													<span
+														class="grouped-indicator"
+														>(Sales)</span
+													>
+												</td>
+												<td>84</td>
+												<td>Active</td>
+											</tr>
+											<tr
+												data-table-sort-group="marketing"
+											>
+												<td>
+													Diana Prince
+													<span
+														class="grouped-indicator"
+														>(Marketing)</span
+													>
+												</td>
+												<td>95</td>
+												<td>Active</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+							</div>
+						</tabbed-interface>
 					</div>
 					<div class="note">
 						<strong>Choosing where to define a group:</strong> Apply
@@ -578,8 +654,8 @@
 					Use <code>label-sortable</code> to describe unsorted column
 					buttons. Use <code>label-ascending</code> and
 					<code>label-descending</code> to describe the active column
-					and the next available action. Set these attributes before
-					the component initializes. These labels can match your
+					and the next available action. Change these attributes
+					before or after initialization. These labels can match your
 					application’s vocabulary as well as another language;
 					changing <code>lang</code> alone doesn’t translate them.
 				</p>
@@ -587,18 +663,21 @@
 				<div class="demo-section" id="french-table">
 					<h3>French Localization</h3>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							lang="fr"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Exemple en français — code HTML"
-								tabindex="0"
-							><code><mark>&lt;table-sortable
-  lang="fr" tabindex="0" role="region" aria-label="Tableau du personnel"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									lang="fr"
+									data-language="html"
+									aria-label="Exemple en français — code HTML"
+									tabindex="0"
+								><code><mark>&lt;table-sortable
+  tabindex="0" role="region" aria-label="Tableau du personnel"
   label-sortable="Cliquer pour trier par ordre croissant"
   label-ascending="trié croissant. Cliquer pour trier décroissant"
   label-descending="trié décroissant. Cliquer pour trier croissant"&gt;</mark>
@@ -618,52 +697,53 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
-						</micro-lighter>
-						<div
-							class="demo"
-							data-demo-label="Exemple interactif"
-							lang="fr"
-						>
-							<table-sortable
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div
+								class="demo"
+								data-demo-label="Exemple interactif"
 								lang="fr"
-								tabindex="0"
-								role="region"
-								aria-label="Tableau du personnel"
-								label-sortable="Cliquer pour trier par ordre croissant"
-								label-ascending="trié croissant. Cliquer pour trier décroissant"
-								label-descending="trié décroissant. Cliquer pour trier croissant"
 							>
-								<table>
-									<caption>
-										Personnel
-									</caption>
-									<thead>
-										<tr>
-											<th>Nom</th>
-											<th>Âge</th>
-											<th>Ville</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>Marie</td>
-											<td>28</td>
-											<td>Paris</td>
-										</tr>
-										<tr>
-											<td>Pierre</td>
-											<td>35</td>
-											<td>Lyon</td>
-										</tr>
-										<tr>
-											<td>Sophie</td>
-											<td>42</td>
-											<td>Marseille</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-						</div>
+								<table-sortable
+									tabindex="0"
+									role="region"
+									aria-label="Tableau du personnel"
+									label-sortable="Cliquer pour trier par ordre croissant"
+									label-ascending="trié croissant. Cliquer pour trier décroissant"
+									label-descending="trié décroissant. Cliquer pour trier croissant"
+								>
+									<table>
+										<caption>
+											Personnel
+										</caption>
+										<thead>
+											<tr>
+												<th>Nom</th>
+												<th>Âge</th>
+												<th>Ville</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>Marie</td>
+												<td>28</td>
+												<td>Paris</td>
+											</tr>
+											<tr>
+												<td>Pierre</td>
+												<td>35</td>
+												<td>Lyon</td>
+											</tr>
+											<tr>
+												<td>Sophie</td>
+												<td>42</td>
+												<td>Marseille</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+							</div>
+						</tabbed-interface>
 					</div>
 					<div class="note">
 						Each sort button references the localized description
@@ -685,16 +765,18 @@
 				<div class="demo-section" id="sort-event-listener">
 					<h3>Sort Event Listener</h3>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="javascript"
-							controls="copy"
-							data-label="JavaScript"
-						>
-							<pre
-								aria-label="Sort Event Listener code 6"
-								tabindex="0"
-							><code>const eventDemo = document.getElementById('event-demo');
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="javascript"
+								controls="copy"
+								data-label="JavaScript"
+							>
+								<pre
+									aria-label="Sort Event Listener code 6"
+									tabindex="0"
+								><code>const eventDemo = document.getElementById('event-demo');
 const eventMessages = document.getElementById('event-messages');
 let eventCount = 0;
 
@@ -713,50 +795,52 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
     eventMessages.lastChild.remove();
   }
 });</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<table-sortable
-								id="event-demo"
-								tabindex="0"
-								role="region"
-								aria-label="Event example table"
-							>
-								<table>
-									<caption>
-										Values for the event log
-									</caption>
-									<thead>
-										<tr>
-											<th>Name</th>
-											<th>Value</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>Item C</td>
-											<td>30</td>
-										</tr>
-										<tr>
-											<td>Item A</td>
-											<td>10</td>
-										</tr>
-										<tr>
-											<td>Item B</td>
-											<td>20</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-							<div id="event-log">
-								<strong>Event Log:</strong>
-								<div id="event-messages">
-									<em
-										>Activate a column header to see
-										events.</em
-									>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<table-sortable
+									id="event-demo"
+									tabindex="0"
+									role="region"
+									aria-label="Event example table"
+								>
+									<table>
+										<caption>
+											Values for the event log
+										</caption>
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Value</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>Item C</td>
+												<td>30</td>
+											</tr>
+											<tr>
+												<td>Item A</td>
+												<td>10</td>
+											</tr>
+											<tr>
+												<td>Item B</td>
+												<td>20</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+								<div id="event-log">
+									<strong>Event Log:</strong>
+									<div id="event-messages">
+										<em
+											>Activate a column header to see
+											events.</em
+										>
+									</div>
 								</div>
 							</div>
-						</div>
+						</tabbed-interface>
 					</div>
 					<p>
 						This listener shows the latest five sorts in
@@ -794,16 +878,18 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 						forced colors use outlined and filled text carets.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="SVG caret styling code"
-								tabindex="0"
-							><code>&lt;link rel="stylesheet" href="./styles.css"&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="SVG caret styling code"
+									tabindex="0"
+								><code>&lt;link rel="stylesheet" href="./styles.css"&gt;
 
 <mark>&lt;table-sortable class="svg-sort-indicators"
   tabindex="0" role="region" aria-label="Employee age table"&gt;</mark>
@@ -818,37 +904,39 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<table-sortable
-								class="svg-sort-indicators"
-								tabindex="0"
-								role="region"
-								aria-label="Employee age table"
-							>
-								<table>
-									<caption>
-										Employee ages
-									</caption>
-									<thead>
-										<tr>
-											<th>Name</th>
-											<th>Age</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>Charlie Brown</td>
-											<td>35</td>
-										</tr>
-										<tr>
-											<td>Alice Cooper</td>
-											<td>28</td>
-										</tr>
-									</tbody>
-								</table>
-							</table-sortable>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<table-sortable
+									class="svg-sort-indicators"
+									tabindex="0"
+									role="region"
+									aria-label="Employee age table"
+								>
+									<table>
+										<caption>
+											Employee ages
+										</caption>
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Age</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>Charlie Brown</td>
+												<td>35</td>
+											</tr>
+											<tr>
+												<td>Alice Cooper</td>
+												<td>28</td>
+											</tr>
+										</tbody>
+									</table>
+								</table-sortable>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>

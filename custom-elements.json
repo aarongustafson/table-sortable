@@ -7,7 +7,7 @@
 			"declarations": [
 				{
 					"kind": "class",
-					"description": "Enhances the first light-DOM table with header buttons, localized descriptions, aria-sort, numeric/text keys, and row grouping. Configure labels before initialization. Header contents are replaced with their text; sorting moves original rows into new bodies and preserves effective group keys, not arbitrary tbody attributes. Disconnecting cancels pending initialization and removes button listeners. Shared indicator and hidden-description styles target the default table-sortable tag.",
+					"description": "Enhances the first light-DOM table with header buttons, localized descriptions, aria-sort, numeric/text keys, and row grouping. Label changes update existing descriptions in place without sorting or emitting events. Pre-definition label properties replay immediately on upgrade, including detached hosts, without enhancing markup before connection. Header contents are replaced with their text on first initialization; sorting moves original rows into new bodies and preserves effective group keys, not arbitrary tbody attributes. Disconnecting cancels pending initialization and removes button listeners; reconnecting the same table restores listeners and current labels, preserves unchanged controls and their sort state, enhances new/replaced headers, and recreates a missing column group. Connected structural edits are not observed. Shared indicator and hidden-description styles target the default table-sortable tag.",
 					"name": "TableSortableElement",
 					"members": [
 						{
@@ -16,7 +16,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "label-sortable",
 							"reflects": true,
-							"description": "Reflects label-sortable. Missing or empty values use the English default. Configure before initialization; later reflection does not update rendered descriptions."
+							"description": "Authored label-sortable, or null when absent (not the effective default). Setting null, undefined, or '' removes the attribute; other values are stringified. Missing or empty attributes use the English default. Connected descriptions update in place; detached changes apply on reconnection."
 						},
 						{
 							"kind": "field",
@@ -24,7 +24,7 @@
 							"type": { "text": "string | null" },
 							"attribute": "label-ascending",
 							"reflects": true,
-							"description": "Reflects label-ascending. Missing or empty values use the English default. Configure before initialization."
+							"description": "Authored label-ascending, or null when absent (not the effective default). Setting null, undefined, or '' removes the attribute; other values are stringified. Missing or empty attributes use the English default. Connected descriptions update in place; detached changes apply on reconnection."
 						},
 						{
 							"kind": "field",
@@ -32,16 +32,16 @@
 							"type": { "text": "string | null" },
 							"attribute": "label-descending",
 							"reflects": true,
-							"description": "Reflects label-descending. Missing or empty values use the English default. Configure before initialization."
+							"description": "Authored label-descending, or null when absent (not the effective default). Setting null, undefined, or '' removes the attribute; other values are stringified. Missing or empty attributes use the English default. Connected descriptions update in place; detached changes apply on reconnection."
 						}
 					],
 					"events": [
 						{
 							"name": "table-sortable:sort",
 							"type": {
-								"text": "CustomEvent"
+								"text": "CustomEvent<{ column: number, direction: 'asc'|'desc', header: HTMLElement }>"
 							},
-							"description": "Fired when a column is sorted",
+							"description": "Dispatched on the host once after each click, Enter, or Space activation commits row order and ARIA state. column is zero-based; header is the active th reference. bubbles: true; composed: false; cancelable: false. Initialization, reconnection, and label assignments do not emit. Native button click/keyboard events retain their native behavior.",
 							"detail": {
 								"type": {
 									"text": "{ column: number, direction: 'asc'|'desc', header: HTMLElement }"

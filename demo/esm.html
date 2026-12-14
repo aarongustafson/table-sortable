@@ -32,6 +32,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -55,16 +85,18 @@
 					native buttons.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							aria-label="Class-only import and manual registration code 1"
-							tabindex="0"
-						><code>&lt;script type="module"&gt;
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								aria-label="Class-only import and manual registration code 1"
+								tabindex="0"
+							><code>&lt;script type="module"&gt;
   <mark>import { TableSortableElement } from 'https://esm.sh/@aarongustafson/table-sortable@2.1.5/table-sortable.js?bundle&amp;target=es2022';</mark>
   if (!<mark>customElements.get('table-sortable')</mark>) {
     <mark>customElements.define('table-sortable', TableSortableElement);</mark>
@@ -84,44 +116,46 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<table-sortable
-							tabindex="0"
-							role="region"
-							aria-label="People table"
-						>
-							<table>
-								<caption>
-									People and cities
-								</caption>
-								<thead>
-									<tr>
-										<th>Name</th>
-										<th>Age</th>
-										<th>City</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>Charlie</td>
-										<td>35</td>
-										<td>New York</td>
-									</tr>
-									<tr>
-										<td>Alice</td>
-										<td>28</td>
-										<td>Boston</td>
-									</tr>
-									<tr>
-										<td>Bob</td>
-										<td>42</td>
-										<td>Chicago</td>
-									</tr>
-								</tbody>
-							</table>
-						</table-sortable>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<table-sortable
+								tabindex="0"
+								role="region"
+								aria-label="People table"
+							>
+								<table>
+									<caption>
+										People and cities
+									</caption>
+									<thead>
+										<tr>
+											<th>Name</th>
+											<th>Age</th>
+											<th>City</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>Charlie</td>
+											<td>35</td>
+											<td>New York</td>
+										</tr>
+										<tr>
+											<td>Alice</td>
+											<td>28</td>
+											<td>Boston</td>
+										</tr>
+										<tr>
+											<td>Bob</td>
+											<td>42</td>
+											<td>Chicago</td>
+										</tr>
+									</tbody>
+								</table>
+							</table-sortable>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>

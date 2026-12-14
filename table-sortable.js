@@ -6,7 +6,7 @@
  *
  * @element table-sortable
  *
- * @fires table-sortable:sort - Fired when a column is sorted. Detail: { column: number, direction: 'asc'|'desc', header: HTMLElement }
+ * @fires table-sortable:sort - Once after each button activation commits rows and ARIA state. Bubbles; not composed or cancelable. Detail: { column: number, direction: 'asc'|'desc', header: HTMLElement }. Initialization and label changes do not emit.
  *
  * @attr {string} label-sortable - Custom label for sortable columns (default: "Click to sort ascending")
  * @attr {string} label-ascending - Custom label for ascending sort (default: "sorted ascending. Click to sort descending")
@@ -20,6 +20,10 @@
 let nextDescriptionId = 0;
 
 export class TableSortableElement extends HTMLElement {
+	static get observedAttributes() {
+		return ['label-sortable', 'label-ascending', 'label-descending'];
+	}
+
 	/**
 	 * Inject default styles for sort indicators
 	 * Since this component uses light DOM (not shadow DOM) to work with existing
@@ -91,13 +95,20 @@ export class TableSortableElement extends HTMLElement {
 			descending: `table-sortable-description-${this._descriptionId}-descending`,
 		};
 		this._pendingInitFrame = null;
-	}
-
-	connectedCallback() {
+		this._headerButtons = new WeakMap();
 		this._upgradeProperty('labelSortable');
 		this._upgradeProperty('labelAscending');
 		this._upgradeProperty('labelDescending');
+	}
+
+	connectedCallback() {
 		this._scheduleInitialization();
+	}
+
+	attributeChangedCallback(name, oldValue, newValue) {
+		if (oldValue !== newValue && this.isConnected) {
+			this._updateDescriptions();
+		}
 	}
 
 	disconnectedCallback() {
@@ -113,13 +124,10 @@ export class TableSortableElement extends HTMLElement {
 	 * @private
 	 */
 	_setupTable() {
-		const table = this.querySelector('table');
-		if (!table) {
+		this._table = this.querySelector('table');
+		if (!this._table) {
 			console.warn('table-sortable: No table element found');
-			return;
 		}
-
-		this._table = table;
 	}
 
 	/**
@@ -164,17 +172,25 @@ export class TableSortableElement extends HTMLElement {
 		if (!this._table) return;
 
 		const headers = this._table.querySelectorAll('thead th');
-		const descriptions = Object.entries(this._descriptionIds).map(
-			([state, id]) => {
+		this._descriptions ||= Object.fromEntries(
+			Object.entries(this._descriptionIds).map(([state, id]) => {
 				const description = document.createElement('span');
 				description.id = id;
 				description.className = 'table-sortable-description';
 				description.textContent = this._getLabel(state);
-				return description;
-			},
+				return [state, description];
+			}),
 		);
+		for (const description of Object.values(this._descriptions)) {
+			description.remove();
+		}
 
 		headers.forEach((th) => {
+			const previousButton = this._headerButtons.get(th);
+			if (previousButton?.parentNode === th) {
+				return;
+			}
+
 			// Create a button for the header
 			const button = document.createElement('button');
 			button.type = 'button';
@@ -187,12 +203,26 @@ export class TableSortableElement extends HTMLElement {
 			// Clear th and append accessible controls
 			th.textContent = '';
 			th.appendChild(button);
+			this._headerButtons.set(th, button);
 
 			// Set aria-sort attribute
 			th.setAttribute('aria-sort', 'none');
 		});
 
-		headers[0]?.append(...descriptions);
+		headers[0]?.append(...Object.values(this._descriptions));
+		this._updateDescriptions();
+	}
+
+	/** @private */
+	_updateDescriptions() {
+		for (const [state, description] of Object.entries(
+			this._descriptions || {},
+		)) {
+			const label = this._getLabel(state);
+			if (description.textContent !== label) {
+				description.textContent = label;
+			}
+		}
 	}
 
 	/**
@@ -215,6 +245,12 @@ export class TableSortableElement extends HTMLElement {
 		return labelValues[type] || defaults[type];
 	}
 
+	/**
+	 * Authored label-sortable value, or null when absent. Missing/empty uses
+	 * the default description. Set null, undefined, or '' to remove; other
+	 * values are stringified. Connected descriptions update in place.
+	 * @type {string | null}
+	 */
 	get labelSortable() {
 		return this.getAttribute('label-sortable');
 	}
@@ -223,6 +259,7 @@ export class TableSortableElement extends HTMLElement {
 		this._reflectStringAttribute('label-sortable', value);
 	}
 
+	/** @type {string | null} Authored label-ascending; same reflection and live-update rules as labelSortable. */
 	get labelAscending() {
 		return this.getAttribute('label-ascending');
 	}
@@ -231,6 +268,7 @@ export class TableSortableElement extends HTMLElement {
 		this._reflectStringAttribute('label-ascending', value);
 	}
 
+	/** @type {string | null} Authored label-descending; same reflection and live-update rules as labelSortable. */
 	get labelDescending() {
 		return this.getAttribute('label-descending');
 	}
@@ -240,8 +278,16 @@ export class TableSortableElement extends HTMLElement {
 	}
 
 	_initialize() {
-		TableSortableElement._injectStyles();
+		const previousTable = this._table;
 		this._setupTable();
+		if (this._table !== previousTable) {
+			this._colgroup = null;
+			this._descriptions = null;
+			this._headerButtons = new WeakMap();
+		}
+		if (!this._table) return;
+
+		TableSortableElement._injectStyles();
 		this._ensureColgroup();
 		this._setupAccessibility();
 		this._addEventListeners();

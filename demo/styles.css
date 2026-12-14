@@ -58,6 +58,7 @@ thead th {
 
 thead th button {
 	display: flex;
+	margin: 0;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.5rem;

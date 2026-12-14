@@ -31,7 +31,10 @@ it('describes the real host properties, indicator hooks and registration exports
 			component.members.find((entry) => entry.name === property).type
 				.text,
 		).toBe('string | null');
-		expect(types).toContain(`${property}: string | null`);
+		expect(types).toContain(`get ${property}(): string | null`);
+		expect(types).toContain(
+			`set ${property}(value: string | null | undefined)`,
+		);
 	}
 	expect(component.cssProperties.map((entry) => entry.name)).toEqual([
 		'--table-sortable-indicator-asc',
@@ -54,6 +57,16 @@ it('does not replace package documentation with a README filename override', asy
 	expect(manifest).not.toHaveProperty('readme');
 });
 
+it('keeps package funding in sync with the root lock metadata', async () => {
+	const pkg = JSON.parse(await read('../package.json'));
+	const lock = JSON.parse(await read('../package-lock.json'));
+	expect(pkg.funding).toEqual({
+		type: 'github',
+		url: 'https://github.com/sponsors/aarongustafson',
+	});
+	expect(lock.packages[''].funding).toEqual(pkg.funding);
+});
+
 it('renders a complete three-column CSS property reference', async () => {
 	const tables = lexer(await read('../README.md')).filter(
 		(token) => token.type === 'table',
@@ -68,4 +81,19 @@ it('renders a complete three-column CSS property reference', async () => {
 			.join(' '),
 	).toContain('--table-sortable-indicator-asc');
 	for (const row of table.rows) expect(row).toHaveLength(3);
+});
+
+it('keeps the French snippet language separate from syntax and English controls', async () => {
+	const template = document.createElement('template');
+	template.innerHTML = await read('../demo/index.html');
+	const example = template.content.querySelector('#french-table');
+	const pre = example.querySelector('pre');
+	expect(pre.getAttribute('lang')).toBe('fr');
+	expect(pre.getAttribute('data-language')).toBe('html');
+	expect(pre.closest('micro-lighter').hasAttribute('lang')).toBe(false);
+	expect(pre.textContent).not.toMatch(/\blang=/);
+	expect(example.querySelector('.demo').getAttribute('lang')).toBe('fr');
+	expect(example.querySelector('table-sortable').hasAttribute('lang')).toBe(
+		false,
+	);
 });
