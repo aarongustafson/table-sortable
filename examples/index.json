@@ -1,0 +1,95 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/table-sortable",
+	"component": {
+		"package": "@aarongustafson/table-sortable",
+		"tagName": "table-sortable",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"table-sortable.js",
+		"define.js",
+		"index.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "Sortable Table Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "content/index-introduction.html",
+			"registration": "content/register-local.html",
+			"notice": "content/notice.html",
+			"shell": "index-page.html",
+			"sections": [
+				{
+					"id": "basic-table",
+					"title": "Sort a captioned table",
+					"description": "content/basic-table.html",
+					"examples": ["employee-directory.json"]
+				},
+				{
+					"id": "custom-sort-keys",
+					"title": "Custom Sort Keys",
+					"description": "content/custom-sort-keys.html",
+					"examples": ["product-pricing/example.json"]
+				},
+				{
+					"id": "inline-sort-keys",
+					"title": "Inline Sort Keys",
+					"description": "content/inline-sort-keys.html",
+					"examples": ["sort-by-last-name/example.json"]
+				},
+				{
+					"id": "grouped-tables",
+					"title": "Grouped Tables",
+					"description": "content/grouped-tables.html",
+					"examples": ["department-groups/example.json"]
+				},
+				{
+					"id": "custom-labels",
+					"title": "Change sort descriptions",
+					"description": "content/custom-labels.html",
+					"examples": ["french-table/example.json"]
+				},
+				{
+					"id": "sort-events",
+					"title": "Event Handling",
+					"description": "content/sort-events.html",
+					"examples": ["sort-event-listener/example.json"]
+				},
+				{
+					"id": "styling",
+					"title": "Style the sort indicators",
+					"description": "content/styling.html",
+					"examples": ["svg-caret-table/example.json"]
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "table-sortable via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "content/esm-introduction.html",
+			"registration": "esm-class-import/registration.html",
+			"sections": [
+				{
+					"example": "esm-class-import/example.json"
+				}
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "table-sortable via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "content/unpkg-introduction.html",
+			"registration": "unpkg-auto-register/registration.html",
+			"sections": [
+				{
+					"example": "unpkg-auto-register/example.json"
+				}
+			]
+		}
+	]
+}

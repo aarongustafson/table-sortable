@@ -1,0 +1,25 @@
+<p>
+	This excerpt gives each employee a department key. The visible department
+	names keep that relationship clear before and after sorting.
+</p>
+<div class="note">
+	<strong>Choosing where to define a group:</strong> Apply
+	<code>data-table-sort-group</code> to each <code>&lt;tr&gt;</code> when, as
+	in this example, several departments share one <code>&lt;tbody&gt;</code>.
+	Alternatively, apply it to a <code>&lt;tbody&gt;</code> to give all of that
+	body's rows the same group. A row’s value overrides the body’s. Sort Score
+	ascending: Engineering comes first because Eve has the lowest score, and its
+	other employees stay beside her in score order. Descending puts Design first
+	because Grace has the highest score. Group keys don’t set the department
+	order.
+</div>
+<p>
+	Department names and thicker separators identify groups without relying on
+	the supplementary purple and green edge accents. Neutral stripes support
+	reading, and the sorted column pairs its text and fill colors. See the
+	<a
+		href="https://github.com/aarongustafson/table-sortable/blob/main/README.md#grouped-tables"
+		>grouping reference</a
+	>
+	for precedence and body-attribute caveats.
+</p>

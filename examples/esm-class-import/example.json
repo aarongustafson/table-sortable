@@ -1,0 +1,26 @@
+{
+	"id": "esm-class-import",
+	"title": "Class-only import and manual registration",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Class-only import and manual registration code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "registration.html",
+			"language": "html"
+		},
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L19", "L30-L32"]
+		}
+	],
+	"storybook": false
+}

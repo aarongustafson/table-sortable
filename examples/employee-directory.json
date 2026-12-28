@@ -1,0 +1,25 @@
+{
+	"id": "employee-directory",
+	"title": "Employee directory",
+	"description": "employee-directory/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Employee directory HTML",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "employee-directory/example.html"
+	},
+	"sources": [
+		{
+			"file": "content/register-local.html",
+			"language": "html"
+		},
+		{
+			"file": "employee-directory/example.html",
+			"language": "html",
+			"include": ["L1-L21", "L46-L48"]
+		}
+	]
+}

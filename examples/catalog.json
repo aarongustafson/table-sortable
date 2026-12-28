@@ -1,0 +1,279 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/table-sortable",
+	"component": {
+		"package": "@aarongustafson/table-sortable",
+		"tagName": "table-sortable",
+		"registrationExport": "./define.js",
+		"version": "2.2.0"
+	},
+	"styles": "table-sortable:not([hidden]) {\n\tdisplay: block;\n\tmax-inline-size: 100%;\n\toverflow-x: auto;\n}\n\ntable {\n\tinline-size: 100%;\n\tmin-inline-size: 28rem;\n\t/* Table height is a minimum; content still expands every row. */\n\tblock-size: 1px;\n\tborder-collapse: collapse;\n\tmargin-block: 0.5rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n}\n\ncaption {\n\ttext-align: start;\n\tfont-weight: bold;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tpadding-block-end: 0.5rem;\n}\n\nth,\ntd {\n\tpadding: 0.5rem;\n\ttext-align: start;\n\tborder: 1px solid currentColor;\n}\n\nth {\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(ButtonFace, ButtonFace);\n\tcolor: ButtonText;\n}\n\ntd {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n}\n\ntbody tr:nth-child(even) > td,\n.grouped-table tbody tr[data-demo-stripe='even'] > td {\n\tbackground: Canvas;\n\tbackground: color-mix(in srgb, Canvas 95%, CanvasText);\n}\n\n.grouped-table tbody tr[data-demo-stripe='odd'] > td {\n\tbackground: Canvas;\n}\n\nthead th {\n\tpadding: 0;\n\tblock-size: 100%;\n}\n\nthead th button {\n\tdisplay: flex;\n\tmargin: 0;\n\talign-items: center;\n\tjustify-content: space-between;\n\tgap: 0.5rem;\n\tinline-size: 100%;\n\tblock-size: 100%;\n\tbackground: transparent;\n\tcolor: inherit;\n\tborder: 0;\n\tborder-radius: 0;\n\tpadding: 0.5rem;\n\tfont: inherit;\n\ttext-align: start;\n\tcursor: pointer;\n}\n\nthead th button:hover {\n\tbackground: transparent;\n\tbackground: color-mix(in srgb, currentColor 5%, transparent);\n}\n\ntable-sortable thead th button::after {\n\tcontent: '↕' / '';\n\tflex: 0 0 1.25em;\n\ttext-align: end;\n}\n\nthead th[aria-sort='ascending'],\nthead th[aria-sort='descending'] {\n\tbackground: CanvasText;\n\tcolor: Canvas;\n}\n\ntable:has(col:nth-child(1).sorted) tbody td:nth-child(1),\ntable:has(col:nth-child(2).sorted) tbody td:nth-child(2),\ntable:has(col:nth-child(3).sorted) tbody td:nth-child(3),\ntable:has(col:nth-child(4).sorted) tbody td:nth-child(4) {\n\tbackground: CanvasText;\n\tcolor: Canvas;\n}\n\n.grouped-table tbody {\n\t--group-accent: rebeccapurple;\n}\n\n.grouped-table tbody:nth-of-type(even) {\n\t--group-accent: seagreen;\n}\n\n.grouped-table tbody td:first-child {\n\tborder-inline-start: 0.25rem solid var(--group-accent);\n}\n\n.grouped-table tbody + tbody tr:first-child > td {\n\tborder-block-start-width: 3px;\n}\n\n.grouped-indicator {\n\tfont-size: 0.85rem;\n\tfont-style: italic;\n}\n\n#event-log {\n\tmargin-block-start: 1rem;\n\tpadding: 1rem;\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(Field, Field);\n\tcolor: FieldText;\n\tborder-radius: 0.25rem;\n}\n\n#event-messages {\n\tmargin-block-start: 0.5rem;\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.9rem;\n}\n\n#event-messages > div {\n\tmargin-block-start: 0.25rem;\n}\n\n@media (forced-colors: active) {\n\tthead th button:hover {\n\t\tbackground: transparent;\n\t}\n}\n",
+	"publicFiles": [
+		"table-sortable.js",
+		"define.js",
+		"index.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "employee-directory",
+			"title": "Employee directory",
+			"description": "<p>\n\tUse one header row in <code>&lt;thead&gt;</code> and matching data cells in\n\t<code>&lt;tbody&gt;</code>, without spanning cells. The component replaces\n\teach header’s contents with its trimmed plain text in a button. Don’t put\n\tlinks, existing buttons, or markup you need to preserve in those headers.\n</p>\n<p class=\"note\">\n\tThe caption names the table; the named, focusable region and horizontal\n\tscrolling are authored here, not added by the component. On narrow screens,\n\tfocus the region to scroll, then Tab to a header button. Sorting keeps that\n\tbutton focused and exposes its state through\n\t<code>aria-sort</code> and a description, without a second live\n\tannouncement.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Employee directory HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "employee-directory/example.html" },
+			"sources": [
+				{
+					"file": "content/register-local.html",
+					"language": "html",
+					"code": "<script src=\"../define.js\" type=\"module\"></script>",
+					"marked": "&lt;script src=&quot;../define.js&quot; type=&quot;module&quot;&gt;&lt;/script&gt;"
+				},
+				{
+					"file": "employee-directory/example.html",
+					"language": "html",
+					"code": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Employee table\">\n  <table>\n    <caption>\n      Employee directory\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Age</th>\n        <th>City</th>\n        <th>Occupation</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Charlie Brown</td>\n        <td>35</td>\n        <td>New York</td>\n        <td>Designer</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Employee table&quot;&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Employee directory\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Age&lt;/th&gt;\n        &lt;th&gt;City&lt;/th&gt;\n        &lt;th&gt;Occupation&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Charlie Brown&lt;/td&gt;\n        &lt;td&gt;35&lt;/td&gt;\n        &lt;td&gt;New York&lt;/td&gt;\n        &lt;td&gt;Designer&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"html": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Employee table\">\n\t<table>\n\t\t<caption>\n\t\t\tEmployee directory\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Age</th>\n\t\t\t\t<th>City</th>\n\t\t\t\t<th>Occupation</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Charlie Brown</td>\n\t\t\t\t<td>35</td>\n\t\t\t\t<td>New York</td>\n\t\t\t\t<td>Designer</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Alice Cooper</td>\n\t\t\t\t<td>28</td>\n\t\t\t\t<td>Boston</td>\n\t\t\t\t<td>Developer</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Bob Dylan</td>\n\t\t\t\t<td>42</td>\n\t\t\t\t<td>Chicago</td>\n\t\t\t\t<td>Manager</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Diana Prince</td>\n\t\t\t\t<td>31</td>\n\t\t\t\t<td>Seattle</td>\n\t\t\t\t<td>Engineer</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Eve Anderson</td>\n\t\t\t\t<td>26</td>\n\t\t\t\t<td>Portland</td>\n\t\t\t\t<td>Designer</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "product-pricing",
+			"title": "Product Pricing with Custom Keys",
+			"description": "<div class=\"note\">\n\tThe “Price” and “Stock” columns use\n\t<code>data-sort-value</code> to sort numerically rather than alphabetically\n\tby the formatted text. An explicit <code>data-sort-value</code> wins over an\n\tinline key or the cell’s visible text. Keep key types and text-key casing\n\tconsistent within a column.\n</div>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Product Pricing with Custom Keys code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Product table\">\n  <table>\n    <caption>\n      Product pricing and stock\n    </caption>\n    <thead>\n      <tr>\n        <th>Product</th>\n        <th>SKU</th>\n        <th>Price</th>\n        <th>Stock</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td data-sort-value=\"WIDGET-B\">Widget B (Premium)</td>\n        <td>WDG-002</td>\n        <td data-sort-value=\"50\">$50.00</td>\n        <td data-sort-value=\"15\">Low (15)</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Product table&quot;&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Product pricing and stock\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Product&lt;/th&gt;\n        &lt;th&gt;SKU&lt;/th&gt;\n        &lt;th&gt;Price&lt;/th&gt;\n        &lt;th&gt;Stock&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td data-sort-value=&quot;WIDGET-B&quot;&gt;Widget B (Premium)&lt;/td&gt;\n        &lt;td&gt;WDG-002&lt;/td&gt;\n        &lt;td data-sort-value=&quot;50&quot;&gt;$50.00&lt;/td&gt;\n        &lt;td data-sort-value=&quot;15&quot;&gt;Low (15)&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"html": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Product table\">\n\t<table>\n\t\t<caption>\n\t\t\tProduct pricing and stock\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Product</th>\n\t\t\t\t<th>SKU</th>\n\t\t\t\t<th>Price</th>\n\t\t\t\t<th>Stock</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td data-sort-value=\"WIDGET-B\">Widget B (Premium)</td>\n\t\t\t\t<td>WDG-002</td>\n\t\t\t\t<td data-sort-value=\"50\">$50.00</td>\n\t\t\t\t<td data-sort-value=\"15\">Low (15)</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td data-sort-value=\"WIDGET-A\">Widget A (Basic)</td>\n\t\t\t\t<td>WDG-001</td>\n\t\t\t\t<td data-sort-value=\"30\">$30.00</td>\n\t\t\t\t<td data-sort-value=\"100\">High (100)</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td data-sort-value=\"WIDGET-C\">Widget C (Deluxe)</td>\n\t\t\t\t<td>WDG-003</td>\n\t\t\t\t<td data-sort-value=\"100\">$100.00</td>\n\t\t\t\t<td data-sort-value=\"5\">Very Low (5)</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td data-sort-value=\"GADGET-A\">Gadget A (Standard)</td>\n\t\t\t\t<td>GDG-001</td>\n\t\t\t\t<td data-sort-value=\"75\">$75.00</td>\n\t\t\t\t<td data-sort-value=\"50\">Medium (50)</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "sort-by-last-name",
+			"title": "Sorting by Last Name",
+			"description": "<div class=\"note\">\n\tThe name column compares the marked last name first, then the remaining cell\n\ttext. The names stay in “First Last” order on screen; no hidden duplicate\n\tname is needed.\n</div>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Sorting by Last Name code 3",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Staff table\">\n  <table>\n    <caption>\n      Staff contact details\n    </caption>\n    <thead>\n      <tr>\n        <th>Full Name</th>\n        <th>Email</th>\n        <th>Department</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>\n          John\n          <span data-sort-as=\"\">Smith</span>\n        </td>\n        <td>john.smith@example.com</td>\n        <td>Engineering</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Staff table&quot;&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Staff contact details\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Full Name&lt;/th&gt;\n        &lt;th&gt;Email&lt;/th&gt;\n        &lt;th&gt;Department&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;\n          John\n          &lt;span data-sort-as=&quot;&quot;&gt;Smith&lt;/span&gt;\n        &lt;/td&gt;\n        &lt;td&gt;john.smith@example.com&lt;/td&gt;\n        &lt;td&gt;Engineering&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"html": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Staff table\">\n\t<table>\n\t\t<caption>\n\t\t\tStaff contact details\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Full Name</th>\n\t\t\t\t<th>Email</th>\n\t\t\t\t<th>Department</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>\n\t\t\t\t\tJohn\n\t\t\t\t\t<span data-sort-as=\"\">Smith</span>\n\t\t\t\t</td>\n\t\t\t\t<td>john.smith@example.com</td>\n\t\t\t\t<td>Engineering</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>\n\t\t\t\t\tEmily\n\t\t\t\t\t<span data-sort-as=\"\">Anderson</span>\n\t\t\t\t</td>\n\t\t\t\t<td>emily.anderson@example.com</td>\n\t\t\t\t<td>Marketing</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>\n\t\t\t\t\tWei\n\t\t\t\t\t<span data-sort-as=\"\">Zhang</span>\n\t\t\t\t</td>\n\t\t\t\t<td>wei.zhang@example.com</td>\n\t\t\t\t<td>Design</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>\n\t\t\t\t\tSarah\n\t\t\t\t\t<span data-sort-as=\"\">Brown</span>\n\t\t\t\t</td>\n\t\t\t\t<td>sarah.brown@example.com</td>\n\t\t\t\t<td>Sales</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "department-groups",
+			"title": "Department-Grouped Employee List",
+			"description": "<p>\n\tThis excerpt gives each employee a department key. The visible department\n\tnames keep that relationship clear before and after sorting.\n</p>\n<div class=\"note\">\n\t<strong>Choosing where to define a group:</strong> Apply\n\t<code>data-table-sort-group</code> to each <code>&lt;tr&gt;</code> when, as\n\tin this example, several departments share one <code>&lt;tbody&gt;</code>.\n\tAlternatively, apply it to a <code>&lt;tbody&gt;</code> to give all of that\n\tbody's rows the same group. A row’s value overrides the body’s. Sort Score\n\tascending: Engineering comes first because Eve has the lowest score, and its\n\tother employees stay beside her in score order. Descending puts Design first\n\tbecause Grace has the highest score. Group keys don’t set the department\n\torder.\n</div>\n<p>\n\tDepartment names and thicker separators identify groups without relying on\n\tthe supplementary purple and green edge accents. Neutral stripes support\n\treading, and the sorted column pairs its text and fill colors. See the\n\t<a\n\t\thref=\"https://github.com/aarongustafson/table-sortable/blob/main/README.md#grouped-tables\"\n\t\t>grouping reference</a\n\t>\n\tfor precedence and body-attribute caveats.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Department-Grouped Employee List code 4",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Department table\">\n  <table class=\"grouped-table\">\n    <caption>\n      Employee scores by department\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Score</th>\n        <th>Status</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr data-table-sort-group=\"engineering\">\n        <td>\n          Charlie Brown\n          <span class=\"grouped-indicator\">(Engineering)</span>\n        </td>\n        <td>85</td>\n        <td>Active</td>\n      </tr>\n      <tr data-table-sort-group=\"engineering\">\n        <td>\n          Frank Miller\n          <span class=\"grouped-indicator\">(Engineering)</span>\n        </td>\n        <td>88</td>\n        <td>On Leave</td>\n      </tr>\n      <tr data-table-sort-group=\"marketing\">\n        <td>\n          Diana Prince\n          <span class=\"grouped-indicator\">(Marketing)</span>\n        </td>\n        <td>95</td>\n        <td>Active</td>\n      </tr>\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Department table&quot;&gt;</mark>\n  &lt;table class=&quot;grouped-table&quot;&gt;\n    &lt;caption&gt;\n      Employee scores by department\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Score&lt;/th&gt;\n        &lt;th&gt;Status&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr data-table-sort-group=&quot;engineering&quot;&gt;\n        &lt;td&gt;\n          Charlie Brown\n          &lt;span class=&quot;grouped-indicator&quot;&gt;(Engineering)&lt;/span&gt;\n        &lt;/td&gt;\n        &lt;td&gt;85&lt;/td&gt;\n        &lt;td&gt;Active&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;tr data-table-sort-group=&quot;engineering&quot;&gt;\n        &lt;td&gt;\n          Frank Miller\n          &lt;span class=&quot;grouped-indicator&quot;&gt;(Engineering)&lt;/span&gt;\n        &lt;/td&gt;\n        &lt;td&gt;88&lt;/td&gt;\n        &lt;td&gt;On Leave&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;tr data-table-sort-group=&quot;marketing&quot;&gt;\n        &lt;td&gt;\n          Diana Prince\n          &lt;span class=&quot;grouped-indicator&quot;&gt;(Marketing)&lt;/span&gt;\n        &lt;/td&gt;\n        &lt;td&gt;95&lt;/td&gt;\n        &lt;td&gt;Active&lt;/td&gt;\n      &lt;/tr&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const table = root\n    .querySelector('.grouped-table')\n    .closest('table-sortable');\n  const applyStripes = () => {\n    table.querySelectorAll('tbody tr').forEach((row, index) => {\n      row.dataset.demoStripe = index % 2 === 0 ? 'odd' : 'even';\n    });\n  };\n  applyStripes();\n  table.addEventListener('table-sortable:sort', applyStripes);\n  return () => table.removeEventListener('table-sortable:sort', applyStripes);\n}",
+					"marked": "<mark>export function mount(root) {\n  const table = root\n    .querySelector('.grouped-table')\n    .closest('table-sortable');\n  const applyStripes = () =&gt; {\n    table.querySelectorAll('tbody tr').forEach((row, index) =&gt; {\n      row.dataset.demoStripe = index % 2 === 0 ? 'odd' : 'even';\n    });\n  };\n  applyStripes();\n  table.addEventListener('table-sortable:sort', applyStripes);\n  return () =&gt; table.removeEventListener('table-sortable:sort', applyStripes);\n}</mark>"
+				}
+			],
+			"html": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"Department table\">\n\t<table class=\"grouped-table\">\n\t\t<caption>\n\t\t\tEmployee scores by department\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Score</th>\n\t\t\t\t<th>Status</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr data-table-sort-group=\"engineering\">\n\t\t\t\t<td>\n\t\t\t\t\tCharlie Brown\n\t\t\t\t\t<span class=\"grouped-indicator\">(Engineering)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>85</td>\n\t\t\t\t<td>Active</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"engineering\">\n\t\t\t\t<td>\n\t\t\t\t\tFrank Miller\n\t\t\t\t\t<span class=\"grouped-indicator\">(Engineering)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>88</td>\n\t\t\t\t<td>On Leave</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"engineering\">\n\t\t\t\t<td>\n\t\t\t\t\tEve Adams\n\t\t\t\t\t<span class=\"grouped-indicator\">(Engineering)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>76</td>\n\t\t\t\t<td>Inactive</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"design\">\n\t\t\t\t<td>\n\t\t\t\t\tAlice Cooper\n\t\t\t\t\t<span class=\"grouped-indicator\">(Design)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>92</td>\n\t\t\t\t<td>Active</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"design\">\n\t\t\t\t<td>\n\t\t\t\t\tGrace Hopper\n\t\t\t\t\t<span class=\"grouped-indicator\">(Design)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>98</td>\n\t\t\t\t<td>Active</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"sales\">\n\t\t\t\t<td>\n\t\t\t\t\tBob Dylan\n\t\t\t\t\t<span class=\"grouped-indicator\">(Sales)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>78</td>\n\t\t\t\t<td>Active</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"sales\">\n\t\t\t\t<td>\n\t\t\t\t\tHenry Ford\n\t\t\t\t\t<span class=\"grouped-indicator\">(Sales)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>84</td>\n\t\t\t\t<td>Active</td>\n\t\t\t</tr>\n\t\t\t<tr data-table-sort-group=\"marketing\">\n\t\t\t\t<td>\n\t\t\t\t\tDiana Prince\n\t\t\t\t\t<span class=\"grouped-indicator\">(Marketing)</span>\n\t\t\t\t</td>\n\t\t\t\t<td>95</td>\n\t\t\t\t<td>Active</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst table = root\n\t\t.querySelector('.grouped-table')\n\t\t.closest('table-sortable');\n\tconst applyStripes = () => {\n\t\ttable.querySelectorAll('tbody tr').forEach((row, index) => {\n\t\t\trow.dataset.demoStripe = index % 2 === 0 ? 'odd' : 'even';\n\t\t});\n\t};\n\tapplyStripes();\n\ttable.addEventListener('table-sortable:sort', applyStripes);\n\treturn () => table.removeEventListener('table-sortable:sort', applyStripes);\n}\n",
+			"behaviorPath": "../examples/department-groups/behavior.js"
+		},
+		{
+			"id": "french-table",
+			"title": "French Localization",
+			"description": "<div class=\"note\">\n\tEach sort button references the localized description for its current state\n\tand next action. The active header also exposes its direction through\n\t<code>aria-sort</code>.\n</div>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Exemple en français — code HTML",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable\n  tabindex=\"0\"\n  role=\"region\"\n  aria-label=\"Tableau du personnel\"\n  label-sortable=\"Cliquer pour trier par ordre croissant\"\n  label-ascending=\"trié croissant. Cliquer pour trier décroissant\"\n  label-descending=\"trié décroissant. Cliquer pour trier croissant\"\n>\n  <table>\n    <caption>\n      Personnel\n    </caption>\n    <thead>\n      <tr>\n        <th>Nom</th>\n        <th>Âge</th>\n        <th>Ville</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Marie</td>\n        <td>28</td>\n        <td>Paris</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable\n  tabindex=&quot;0&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Tableau du personnel&quot;\n  label-sortable=&quot;Cliquer pour trier par ordre croissant&quot;\n  label-ascending=&quot;trié croissant. Cliquer pour trier décroissant&quot;\n  label-descending=&quot;trié décroissant. Cliquer pour trier croissant&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Personnel\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Nom&lt;/th&gt;\n        &lt;th&gt;Âge&lt;/th&gt;\n        &lt;th&gt;Ville&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Marie&lt;/td&gt;\n        &lt;td&gt;28&lt;/td&gt;\n        &lt;td&gt;Paris&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"html": "<table-sortable\n\ttabindex=\"0\"\n\trole=\"region\"\n\taria-label=\"Tableau du personnel\"\n\tlabel-sortable=\"Cliquer pour trier par ordre croissant\"\n\tlabel-ascending=\"trié croissant. Cliquer pour trier décroissant\"\n\tlabel-descending=\"trié décroissant. Cliquer pour trier croissant\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tPersonnel\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Nom</th>\n\t\t\t\t<th>Âge</th>\n\t\t\t\t<th>Ville</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Marie</td>\n\t\t\t\t<td>28</td>\n\t\t\t\t<td>Paris</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Pierre</td>\n\t\t\t\t<td>35</td>\n\t\t\t\t<td>Lyon</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Sophie</td>\n\t\t\t\t<td>42</td>\n\t\t\t\t<td>Marseille</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "sort-event-listener",
+			"title": "Sort Event Listener",
+			"description": "<p>\n\tThis listener shows the latest five sorts in\n\t<code>#event-messages</code>. It reads the button’s name, not its hidden\n\tdescription, and writes plain text. The result isn’t a live region: the\n\theader’s state and description already communicate sorting.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Sort Event Listener code 6",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable\n  id=\"event-demo\"\n  tabindex=\"0\"\n  role=\"region\"\n  aria-label=\"Event example table\"\n>\n  <table>\n    <caption>\n      Values for the event log\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Value</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Item C</td>\n        <td>30</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>\n<div id=\"event-log\">\n  <strong>Event Log:</strong>\n  <div id=\"event-messages\">\n    <em>Activate a column header to see events.</em>\n  </div>\n</div>",
+					"marked": "<mark>&lt;table-sortable\n  id=&quot;event-demo&quot;\n  tabindex=&quot;0&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Event example table&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Values for the event log\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Value&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Item C&lt;/td&gt;\n        &lt;td&gt;30&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>\n&lt;div id=&quot;event-log&quot;&gt;\n  &lt;strong&gt;Event Log:&lt;/strong&gt;\n  &lt;div id=&quot;event-messages&quot;&gt;\n    &lt;em&gt;Activate a column header to see events.&lt;/em&gt;\n  &lt;/div&gt;\n&lt;/div&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const table = root.querySelector('#event-demo');\n  const messages = root.querySelector('#event-messages');\n  let count = 0;\n  const record = (event) => {\n    count++;\n    const { column, direction, header } = event.detail;\n    const name = header.querySelector('button').textContent.trim();\n    const message = document.createElement('div');\n    message.textContent = `[${count}] Sorted by \"${name}\" (column ${column}) in ${direction}ending order`;\n    if (messages.querySelector('em')) messages.replaceChildren();\n    messages.prepend(message);\n    while (messages.children.length > 5) messages.lastChild.remove();\n  };\n  table.addEventListener('table-sortable:sort', record);\n  return () => table.removeEventListener('table-sortable:sort', record);\n}",
+					"marked": "<mark>export function mount(root) {\n  const table = root.querySelector('#event-demo');\n  const messages = root.querySelector('#event-messages');\n  let count = 0;\n  const record = (event) =&gt; {\n    count++;\n    const { column, direction, header } = event.detail;\n    const name = header.querySelector('button').textContent.trim();\n    const message = document.createElement('div');\n    message.textContent = `[${count}] Sorted by &quot;${name}&quot; (column ${column}) in ${direction}ending order`;\n    if (messages.querySelector('em')) messages.replaceChildren();\n    messages.prepend(message);\n    while (messages.children.length &gt; 5) messages.lastChild.remove();\n  };\n  table.addEventListener('table-sortable:sort', record);\n  return () =&gt; table.removeEventListener('table-sortable:sort', record);\n}</mark>"
+				}
+			],
+			"html": "<table-sortable\n\tid=\"event-demo\"\n\ttabindex=\"0\"\n\trole=\"region\"\n\taria-label=\"Event example table\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tValues for the event log\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Value</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Item C</td>\n\t\t\t\t<td>30</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Item A</td>\n\t\t\t\t<td>10</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Item B</td>\n\t\t\t\t<td>20</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n<div id=\"event-log\">\n\t<strong>Event Log:</strong>\n\t<div id=\"event-messages\">\n\t\t<em>Activate a column header to see events.</em>\n\t</div>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst table = root.querySelector('#event-demo');\n\tconst messages = root.querySelector('#event-messages');\n\tlet count = 0;\n\tconst record = (event) => {\n\t\tcount++;\n\t\tconst { column, direction, header } = event.detail;\n\t\tconst name = header.querySelector('button').textContent.trim();\n\t\tconst message = document.createElement('div');\n\t\tmessage.textContent = `[${count}] Sorted by \"${name}\" (column ${column}) in ${direction}ending order`;\n\t\tif (messages.querySelector('em')) messages.replaceChildren();\n\t\tmessages.prepend(message);\n\t\twhile (messages.children.length > 5) messages.lastChild.remove();\n\t};\n\ttable.addEventListener('table-sortable:sort', record);\n\treturn () => table.removeEventListener('table-sortable:sort', record);\n}\n",
+			"behaviorPath": "../examples/sort-event-listener/behavior.js"
+		},
+		{
+			"id": "svg-caret-table",
+			"title": "Use outlined and filled SVG carets",
+			"description": "<p>\n\tAdd <code>svg-sort-indicators</code> with the rules in the linked\n\t<a href=\"./styles.css\">demo stylesheet</a>. The active direction is filled;\n\tthe other caret stays outlined. Both follow the button’s foreground color.\n\tBrowsers without mask support retain text arrows, and forced colors use\n\toutlined and filled text carets.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "SVG caret styling code",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "@supports (mask-image: url('')) {\n  table-sortable.svg-sort-indicators thead th button::after {\n    content: '' / '';\n    inline-size: 1.25rem;\n    block-size: 1.75rem;\n    background: currentColor;\n    mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5M3 15l5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E\");\n    mask-size: contain;\n    mask-repeat: no-repeat;\n    mask-position: center;\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='ascending']\n    button::after {\n    mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 10 8 3l6 7Z' fill='black'/%3E%3Cpath d='m3 15 5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E\");\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='descending']\n    button::after {\n    mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='m2 14 6 7 6-7Z' fill='black'/%3E%3C/svg%3E\");\n  }\n}\n\n@media (forced-colors: active) {\n  table-sortable.svg-sort-indicators thead th[aria-sort] button::after {\n    mask-image: none;\n    background: transparent;\n    block-size: auto;\n    content: '△\\A▽' / '';\n    line-height: 0.75;\n    white-space: pre;\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='ascending']\n    button::after {\n    content: '▲\\A▽' / '';\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='descending']\n    button::after {\n    content: '△\\A▼' / '';\n  }\n}",
+					"marked": "<mark>@supports (mask-image: url('')) {\n  table-sortable.svg-sort-indicators thead th button::after {\n    content: '' / '';\n    inline-size: 1.25rem;\n    block-size: 1.75rem;\n    background: currentColor;\n    mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5M3 15l5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E&quot;);\n    mask-size: contain;\n    mask-repeat: no-repeat;\n    mask-position: center;\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='ascending']\n    button::after {\n    mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 10 8 3l6 7Z' fill='black'/%3E%3Cpath d='m3 15 5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E&quot;);\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='descending']\n    button::after {\n    mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='m2 14 6 7 6-7Z' fill='black'/%3E%3C/svg%3E&quot;);\n  }\n}\n\n@media (forced-colors: active) {\n  table-sortable.svg-sort-indicators thead th[aria-sort] button::after {\n    mask-image: none;\n    background: transparent;\n    block-size: auto;\n    content: '△\\A▽' / '';\n    line-height: 0.75;\n    white-space: pre;\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='ascending']\n    button::after {\n    content: '▲\\A▽' / '';\n  }\n\n  table-sortable.svg-sort-indicators\n    thead\n    th[aria-sort='descending']\n    button::after {\n    content: '△\\A▼' / '';\n  }\n}</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable\n  class=\"svg-sort-indicators\"\n  tabindex=\"0\"\n  role=\"region\"\n  aria-label=\"Employee age table\"\n>\n  <table>\n    <caption>\n      Employee ages\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Age</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Charlie Brown</td>\n        <td>35</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable\n  class=&quot;svg-sort-indicators&quot;\n  tabindex=&quot;0&quot;\n  role=&quot;region&quot;\n  aria-label=&quot;Employee age table&quot;\n&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      Employee ages\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Age&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Charlie Brown&lt;/td&gt;\n        &lt;td&gt;35&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"html": "<table-sortable\n\tclass=\"svg-sort-indicators\"\n\ttabindex=\"0\"\n\trole=\"region\"\n\taria-label=\"Employee age table\"\n>\n\t<table>\n\t\t<caption>\n\t\t\tEmployee ages\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Age</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Charlie Brown</td>\n\t\t\t\t<td>35</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Alice Cooper</td>\n\t\t\t\t<td>28</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "@supports (mask-image: url('')) {\n\ttable-sortable.svg-sort-indicators thead th button::after {\n\t\tcontent: '' / '';\n\t\tinline-size: 1.25rem;\n\t\tblock-size: 1.75rem;\n\t\tbackground: currentColor;\n\t\tmask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5M3 15l5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E\");\n\t\tmask-size: contain;\n\t\tmask-repeat: no-repeat;\n\t\tmask-position: center;\n\t}\n\n\ttable-sortable.svg-sort-indicators\n\t\tthead\n\t\tth[aria-sort='ascending']\n\t\tbutton::after {\n\t\tmask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 10 8 3l6 7Z' fill='black'/%3E%3Cpath d='m3 15 5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E\");\n\t}\n\n\ttable-sortable.svg-sort-indicators\n\t\tthead\n\t\tth[aria-sort='descending']\n\t\tbutton::after {\n\t\tmask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='m2 14 6 7 6-7Z' fill='black'/%3E%3C/svg%3E\");\n\t}\n}\n\n@media (forced-colors: active) {\n\ttable-sortable.svg-sort-indicators thead th[aria-sort] button::after {\n\t\tmask-image: none;\n\t\tbackground: transparent;\n\t\tblock-size: auto;\n\t\tcontent: '△\\A▽' / '';\n\t\tline-height: 0.75;\n\t\twhite-space: pre;\n\t}\n\n\ttable-sortable.svg-sort-indicators\n\t\tthead\n\t\tth[aria-sort='ascending']\n\t\tbutton::after {\n\t\tcontent: '▲\\A▽' / '';\n\t}\n\n\ttable-sortable.svg-sort-indicators\n\t\tthead\n\t\tth[aria-sort='descending']\n\t\tbutton::after {\n\t\tcontent: '△\\A▼' / '';\n\t}\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-class-import",
+			"title": "Class-only import and manual registration",
+			"description": "<p>\n\tThe class import does not register an element. The captioned table remains\n\treadable if JavaScript or the CDN fails; sort buttons appear only after\n\tenhancement. At narrow widths, focus the table region and use arrow keys to\n\tscroll. Use plain-text headers: enhancement replaces their contents with\n\tnative buttons.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Class-only import and manual registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { TableSortableElement } from 'https://esm.sh/@aarongustafson/table-sortable@2.2.0/table-sortable.js?bundle&target=es2022';\n\n  if (!customElements.get('table-sortable')) {\n    customElements.define('table-sortable', TableSortableElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { TableSortableElement } from 'https://esm.sh/@aarongustafson/table-sortable@2.2.0/table-sortable.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('table-sortable')) {\n    customElements.define('table-sortable', TableSortableElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"People table\">\n  <table>\n    <caption>\n      People and cities\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Age</th>\n        <th>City</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Charlie</td>\n        <td>35</td>\n        <td>New York</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;People table&quot;&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      People and cities\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Age&lt;/th&gt;\n        &lt;th&gt;City&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Charlie&lt;/td&gt;\n        &lt;td&gt;35&lt;/td&gt;\n        &lt;td&gt;New York&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"People table\">\n\t<table>\n\t\t<caption>\n\t\t\tPeople and cities\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Age</th>\n\t\t\t\t<th>City</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Charlie</td>\n\t\t\t\t<td>35</td>\n\t\t\t\t<td>New York</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Alice</td>\n\t\t\t\t<td>28</td>\n\t\t\t\t<td>Boston</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Bob</td>\n\t\t\t\t<td>42</td>\n\t\t\t\t<td>Chicago</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-auto-register",
+			"title": "Automatic registration",
+			"description": "<p>\n\tThe captioned table remains readable if JavaScript or the CDN fails; sort\n\tbuttons appear only after enhancement. At narrow widths, focus the table\n\tregion and use arrow keys to scroll. Use plain-text headers: enhancement\n\treplaces their contents with native buttons.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Automatic registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineTableSortable } from 'https://unpkg.com/@aarongustafson/table-sortable@latest/define.js?module';\n\n  defineTableSortable();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineTableSortable } from 'https://unpkg.com/@aarongustafson/table-sortable@latest/define.js?module';\n\n  defineTableSortable();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"People table\">\n  <table>\n    <caption>\n      People and cities\n    </caption>\n    <thead>\n      <tr>\n        <th>Name</th>\n        <th>Age</th>\n        <th>City</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Charlie</td>\n        <td>35</td>\n        <td>New York</td>\n      </tr>\n      <!-- rows continue -->\n    </tbody>\n  </table>\n</table-sortable>",
+					"marked": "<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;People table&quot;&gt;</mark>\n  &lt;table&gt;\n    &lt;caption&gt;\n      People and cities\n    &lt;/caption&gt;\n    &lt;thead&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Name&lt;/th&gt;\n        &lt;th&gt;Age&lt;/th&gt;\n        &lt;th&gt;City&lt;/th&gt;\n      &lt;/tr&gt;\n    &lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Charlie&lt;/td&gt;\n        &lt;td&gt;35&lt;/td&gt;\n        &lt;td&gt;New York&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;!-- rows continue --&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n<mark>&lt;/table-sortable&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<table-sortable tabindex=\"0\" role=\"region\" aria-label=\"People table\">\n\t<table>\n\t\t<caption>\n\t\t\tPeople and cities\n\t\t</caption>\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Name</th>\n\t\t\t\t<th>Age</th>\n\t\t\t\t<th>City</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td>Charlie</td>\n\t\t\t\t<td>35</td>\n\t\t\t\t<td>New York</td>\n\t\t\t</tr>\n\t\t\t<!-- rows continue -->\n\t\t\t<tr>\n\t\t\t\t<td>Alice</td>\n\t\t\t\t<td>28</td>\n\t\t\t\t<td>Boston</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>Bob</td>\n\t\t\t\t<td>42</td>\n\t\t\t\t<td>Chicago</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</table-sortable>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

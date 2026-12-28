@@ -1,0 +1,26 @@
+{
+	"id": "svg-caret-table",
+	"title": "Use outlined and filled SVG carets",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "SVG caret styling code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"styles": ["styles.css"]
+	},
+	"sources": [
+		{
+			"file": "styles.css",
+			"language": "css"
+		},
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L22", "L27-L29"]
+		}
+	]
+}

@@ -78,6 +78,9 @@ Run `npm run format` before committing to ensure consistent formatting.
 ## Documentation
 
 Read the [demo editing guide](demo/README.md) before changing demos or their tests.
+Author examples in [examples/](examples/README.md), run `npm run examples:build`,
+and commit generated outputs. `npm run pages:build` stages the public site under
+ignored `_site/`; it does not deploy or publish.
 
 - Update README.md if you change functionality
 - Add JSDoc comments to new public APIs

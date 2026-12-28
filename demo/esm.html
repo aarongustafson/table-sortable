@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>table-sortable via esm.sh</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
@@ -12,7 +12,7 @@
 		<header>
 			<p class="eyebrow">Web component / esm</p>
 			<h1>&lt;table-sortable&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				This page loads the component class from <code>esm.sh</code> and
 				registers it manually. See the
 				<a
@@ -20,7 +20,7 @@
 					>README</a
 				>
 				for the API.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/table-sortable/blob/main/README.md"
@@ -29,13 +29,14 @@
 				<a href="https://github.com/aarongustafson/table-sortable"
 					>View on GitHub</a
 				>
+
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -47,7 +48,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -58,11 +59,12 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
+
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
@@ -71,7 +73,7 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
 			<section class="demo-section" id="esm-class-import">
@@ -84,6 +86,7 @@
 					plain-text headers: enhancement replaces their contents with
 					native buttons.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -94,25 +97,36 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Class-only import and manual registration code 1"
 								tabindex="0"
-							><code>&lt;script type="module"&gt;
-  <mark>import { TableSortableElement } from 'https://esm.sh/@aarongustafson/table-sortable@2.2.0/table-sortable.js?bundle&amp;target=es2022';</mark>
-  if (!<mark>customElements.get('table-sortable')</mark>) {
-    <mark>customElements.define('table-sortable', TableSortableElement);</mark>
-  }
-&lt;/script&gt;
+								aria-label="Class-only import and manual registration code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { TableSortableElement } from 'https://esm.sh/@aarongustafson/table-sortable@2.2.0/table-sortable.js?bundle&amp;target=es2022';
 
-<mark>&lt;table-sortable tabindex="0" role="region" aria-label="People table"&gt;</mark>
+  if (!customElements.get('table-sortable')) {
+    customElements.define('table-sortable', TableSortableElement);
+  }
+&lt;/script&gt;</mark>
+
+<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;People table&quot;&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;People and cities&lt;/caption&gt;
+    &lt;caption&gt;
+      People and cities
+    &lt;/caption&gt;
     &lt;thead&gt;
-      &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;th&gt;City&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Age&lt;/th&gt;
+        &lt;th&gt;City&lt;/th&gt;
+      &lt;/tr&gt;
     &lt;/thead&gt;
     &lt;tbody&gt;
-      &lt;tr&gt;&lt;td&gt;Charlie&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;td&gt;New York&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;Boston&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Bob&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;Chicago&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Charlie&lt;/td&gt;
+        &lt;td&gt;35&lt;/td&gt;
+        &lt;td&gt;New York&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
@@ -141,6 +155,7 @@
 											<td>35</td>
 											<td>New York</td>
 										</tr>
+										<!-- rows continue -->
 										<tr>
 											<td>Alice</td>
 											<td>28</td>
@@ -159,6 +174,7 @@
 				</div>
 			</section>
 		</main>
+
 		<footer>
 			<p>
 				Made with ❤️ by
@@ -177,6 +193,7 @@
 				customElements.define('table-sortable', TableSortableElement);
 			}
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

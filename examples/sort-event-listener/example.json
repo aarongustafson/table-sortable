@@ -1,0 +1,29 @@
+{
+	"id": "sort-event-listener",
+	"title": "Sort Event Listener",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Sort Event Listener code 6",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mount"
+		}
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L22", "L31-L39"]
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript"
+		}
+	]
+}

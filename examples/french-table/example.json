@@ -1,0 +1,21 @@
+{
+	"id": "french-table",
+	"title": "French Localization",
+	"description": "description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Exemple en français — code HTML",
+		"live": "Exemple interactif"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L1-L26", "L37-L39"]
+		}
+	]
+}
