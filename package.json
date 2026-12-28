@@ -39,7 +39,10 @@
 			"types": "./define.d.ts",
 			"import": "./define.js"
 		},
-		"./custom-elements.json": "./custom-elements.json"
+		"./custom-elements.json": "./custom-elements.json",
+		"./examples/catalog.json": "./examples/catalog.json",
+		"./examples/department-groups/behavior.js": "./examples/department-groups/behavior.js",
+		"./examples/sort-event-listener/behavior.js": "./examples/sort-event-listener/behavior.js"
 	},
 	"files": [
 		"table-sortable.d.ts",
@@ -49,7 +52,10 @@
 		"index.js",
 		"custom-elements.json",
 		"README.md",
-		"LICENSE"
+		"LICENSE",
+		"examples/catalog.json",
+		"examples/department-groups/behavior.js",
+		"examples/sort-event-listener/behavior.js"
 	],
 	"engines": {
 		"node": ">=22.0.0"
@@ -62,13 +68,16 @@
 		"test:coverage": "vitest run --coverage",
 		"test:browser": "playwright test",
 		"demo:check": "node scripts/check-demo-shared.js",
-		"lint": "npm run demo:check && npm run lint:eslint && npm run lint:prettier",
+		"examples:build": "node scripts/build-examples.js",
+		"examples:check": "node scripts/build-examples.js --check",
+		"pages:build": "npm run examples:check && node scripts/build-pages.js",
+		"lint": "npm run examples:check && npm run demo:check && npm run lint:eslint && npm run lint:prettier",
 		"format": "npm run format:eslint && npm run format:prettier",
 		"lint:eslint": "eslint .",
 		"format:eslint": "eslint . --fix",
 		"lint:prettier": "prettier \"**/*.{js,ts,css,html,md,json,yml}\" --check --ignore-path .gitignore",
 		"format:prettier": "prettier \"**/*.{js,ts,css,html,md,json,yml}\" --write --ignore-path .gitignore",
-		"version": "node scripts/update-demo-versions.js && git add demo/esm.html",
+		"version": "node scripts/update-demo-versions.js && npm run examples:build && node scripts/build-examples.js --stage && git add examples/esm-class-import/registration.html",
 		"postversion": "git push --follow-tags"
 	},
 	"devDependencies": {

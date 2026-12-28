@@ -1,0 +1,14 @@
+<p>
+	Use one header row in <code>&lt;thead&gt;</code> and matching data cells in
+	<code>&lt;tbody&gt;</code>, without spanning cells. The component replaces
+	each header’s contents with its trimmed plain text in a button. Don’t put
+	links, existing buttons, or markup you need to preserve in those headers.
+</p>
+<p class="note">
+	The caption names the table; the named, focusable region and horizontal
+	scrolling are authored here, not added by the component. On narrow screens,
+	focus the region to scroll, then Tab to a header button. Sorting keeps that
+	button focused and exposes its state through
+	<code>aria-sort</code> and a description, without a second live
+	announcement.
+</p>

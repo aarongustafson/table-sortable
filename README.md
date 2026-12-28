@@ -15,6 +15,9 @@ data columns. The component works in light DOM and has no runtime dependencies.
 
 ## Demo
 
+The [authored examples](./examples/README.md) generate these demos and the
+published `@aarongustafson/table-sortable/examples/catalog.json` catalog.
+
 - [Full Demo](https://aarongustafson.github.io/table-sortable/demo/) ([Source](./demo/index.html))
 - [unpkg CDN Demo](https://aarongustafson.github.io/table-sortable/demo/unpkg.html) ([Source](./demo/unpkg.html))
 - [esm.sh CDN Demo](https://aarongustafson.github.io/table-sortable/demo/esm.html) ([Source](./demo/esm.html))

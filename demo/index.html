@@ -12,7 +12,7 @@
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;table-sortable&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				This component adds native sort buttons to table headers. Click
 				a header, or focus its button and press Enter or Space, to sort
 				the rows. See the
@@ -21,7 +21,7 @@
 					>README</a
 				>
 				for installation and API documentation.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/table-sortable/blob/main/README.md"
@@ -30,13 +30,14 @@
 				<a href="https://github.com/aarongustafson/table-sortable"
 					>View on GitHub</a
 				>
+
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -48,7 +49,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -59,7 +60,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -73,9 +74,8 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
-
 			<p class="note">
 				If JavaScript is unavailable or the module fails to load, the
 				captioned tables remain readable without sort buttons. On narrow
@@ -83,8 +83,8 @@
 				scroll horizontally. Tab moves between sort buttons; Enter or
 				Space changes the sort direction.
 			</p>
-			<!-- Progressive Enhancement Example -->
-			<section id="basic-table">
+
+			<section class="demo-section" id="basic-table">
 				<h2>Sort a captioned table</h2>
 				<p>
 					Wrap a table in <code>&lt;table-sortable&gt;</code>. Without
@@ -94,8 +94,7 @@
 					descending. Sorting Age compares numbers, not digits as
 					text.
 				</p>
-
-				<div class="demo-section" id="employee-directory">
+				<section class="demo-section" id="employee-directory">
 					<h3>Employee directory</h3>
 					<p>
 						Use one header row in <code>&lt;thead&gt;</code> and
@@ -105,6 +104,16 @@
 						button. Don’t put links, existing buttons, or markup you
 						need to preserve in those headers.
 					</p>
+					<p class="note">
+						The caption names the table; the named, focusable region
+						and horizontal scrolling are authored here, not added by
+						the component. On narrow screens, focus the region to
+						scroll, then Tab to a header button. Sorting keeps that
+						button focused and exposes its state through
+						<code>aria-sort</code> and a description, without a
+						second live announcement.
+					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -115,14 +124,16 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Employee directory HTML"
 									tabindex="0"
-								><code><mark>&lt;script type="module" src="../define.js"&gt;&lt;/script&gt;</mark>
+									aria-label="Employee directory HTML"
+									data-language="html"
+								><code>&lt;script src=&quot;../define.js&quot; type=&quot;module&quot;&gt;&lt;/script&gt;
 
-<mark>&lt;table-sortable
-  tabindex="0" role="region" aria-label="Employee table"&gt;</mark>
+<mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Employee table&quot;&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Employee directory&lt;/caption&gt;
+    &lt;caption&gt;
+      Employee directory
+    &lt;/caption&gt;
     &lt;thead&gt;
       &lt;tr&gt;
         &lt;th&gt;Name&lt;/th&gt;
@@ -138,30 +149,7 @@
         &lt;td&gt;New York&lt;/td&gt;
         &lt;td&gt;Designer&lt;/td&gt;
       &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Alice Cooper&lt;/td&gt;
-        &lt;td&gt;28&lt;/td&gt;
-        &lt;td&gt;Boston&lt;/td&gt;
-        &lt;td&gt;Developer&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Bob Dylan&lt;/td&gt;
-        &lt;td&gt;42&lt;/td&gt;
-        &lt;td&gt;Chicago&lt;/td&gt;
-        &lt;td&gt;Manager&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Diana Prince&lt;/td&gt;
-        &lt;td&gt;31&lt;/td&gt;
-        &lt;td&gt;Seattle&lt;/td&gt;
-        &lt;td&gt;Engineer&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Eve Anderson&lt;/td&gt;
-        &lt;td&gt;26&lt;/td&gt;
-        &lt;td&gt;Portland&lt;/td&gt;
-        &lt;td&gt;Designer&lt;/td&gt;
-      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
@@ -192,6 +180,7 @@
 												<td>New York</td>
 												<td>Designer</td>
 											</tr>
+											<!-- rows continue -->
 											<tr>
 												<td>Alice Cooper</td>
 												<td>28</td>
@@ -222,28 +211,25 @@
 							</div>
 						</tabbed-interface>
 					</div>
-					<p class="note">
-						The caption names the table; the named, focusable region
-						and horizontal scrolling are authored here, not added by
-						the component. On narrow screens, focus the region to
-						scroll, then Tab to a header button. Sorting keeps that
-						button focused and exposes its state through
-						<code>aria-sort</code> and a description, without a
-						second live announcement.
-					</p>
-				</div>
+				</section>
 			</section>
-
-			<!-- Custom Sort Keys -->
-			<section id="custom-sort-keys">
+			<section class="demo-section" id="custom-sort-keys">
 				<h2>Custom Sort Keys</h2>
 				<p>
 					Use the <code>data-sort-value</code> attribute to define
 					custom sort values that differ from the displayed content.
 				</p>
-
-				<div class="demo-section" id="product-pricing">
+				<section class="demo-section" id="product-pricing">
 					<h3>Product Pricing with Custom Keys</h3>
+					<div class="note">
+						The “Price” and “Stock” columns use
+						<code>data-sort-value</code> to sort numerically rather
+						than alphabetically by the formatted text. An explicit
+						<code>data-sort-value</code> wins over an inline key or
+						the cell’s visible text. Keep key types and text-key
+						casing consistent within a column.
+					</div>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -254,14 +240,33 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Product Pricing with Custom Keys code 2"
 									tabindex="0"
-								><code>&lt;tr&gt;
-  &lt;td <mark>data-sort-value="WIDGET-B"</mark>&gt;Widget B (Premium)&lt;/td&gt;
-  &lt;td&gt;WDG-002&lt;/td&gt;
-  &lt;td <mark>data-sort-value="50"</mark>&gt;$50.00&lt;/td&gt;
-  &lt;td <mark>data-sort-value="15"</mark>&gt;Low (15)&lt;/td&gt;
-&lt;/tr&gt;</code></pre>
+									aria-label="Product Pricing with Custom Keys code 2"
+									data-language="html"
+								><code><mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Product table&quot;&gt;</mark>
+  &lt;table&gt;
+    &lt;caption&gt;
+      Product pricing and stock
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Product&lt;/th&gt;
+        &lt;th&gt;SKU&lt;/th&gt;
+        &lt;th&gt;Price&lt;/th&gt;
+        &lt;th&gt;Stock&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td data-sort-value=&quot;WIDGET-B&quot;&gt;Widget B (Premium)&lt;/td&gt;
+        &lt;td&gt;WDG-002&lt;/td&gt;
+        &lt;td data-sort-value=&quot;50&quot;&gt;$50.00&lt;/td&gt;
+        &lt;td data-sort-value=&quot;15&quot;&gt;Low (15)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+<mark>&lt;/table-sortable&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -295,6 +300,7 @@
 													Low (15)
 												</td>
 											</tr>
+											<!-- rows continue -->
 											<tr>
 												<td data-sort-value="WIDGET-A">
 													Widget A (Basic)
@@ -337,27 +343,24 @@
 							</div>
 						</tabbed-interface>
 					</div>
-					<div class="note">
-						The “Price” and “Stock” columns use
-						<code>data-sort-value</code> to sort numerically rather
-						than alphabetically by the formatted text. An explicit
-						<code>data-sort-value</code> wins over an inline key or
-						the cell’s visible text. Keep key types and text-key
-						casing consistent within a column.
-					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Inline Sort Keys -->
-			<section id="inline-sort-keys">
+			<section class="demo-section" id="inline-sort-keys">
 				<h2>Inline Sort Keys</h2>
 				<p>
 					Wrap the visible text fragment you want to prioritize for
-					sorting with <code>[data-sort-as]</code>.
+					sorting with
+					<code>[data-sort-as]</code>.
 				</p>
-
-				<div class="demo-section" id="sort-by-last-name">
+				<section class="demo-section" id="sort-by-last-name">
 					<h3>Sorting by Last Name</h3>
+					<div class="note">
+						The name column compares the marked last name first,
+						then the remaining cell text. The names stay in “First
+						Last” order on screen; no hidden duplicate name is
+						needed.
+					</div>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -368,11 +371,34 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Sorting by Last Name code 3"
 									tabindex="0"
-								><code>&lt;td&gt;
-  John &lt;span <mark>data-sort-as</mark>&gt;Smith&lt;/span&gt;
-&lt;/td&gt;</code></pre>
+									aria-label="Sorting by Last Name code 3"
+									data-language="html"
+								><code><mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Staff table&quot;&gt;</mark>
+  &lt;table&gt;
+    &lt;caption&gt;
+      Staff contact details
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Full Name&lt;/th&gt;
+        &lt;th&gt;Email&lt;/th&gt;
+        &lt;th&gt;Department&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;
+          John
+          &lt;span data-sort-as=&quot;&quot;&gt;Smith&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;john.smith@example.com&lt;/td&gt;
+        &lt;td&gt;Engineering&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+<mark>&lt;/table-sortable&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -396,17 +422,18 @@
 											<tr>
 												<td>
 													John
-													<span data-sort-as
+													<span data-sort-as=""
 														>Smith</span
 													>
 												</td>
 												<td>john.smith@example.com</td>
 												<td>Engineering</td>
 											</tr>
+											<!-- rows continue -->
 											<tr>
 												<td>
 													Emily
-													<span data-sort-as
+													<span data-sort-as=""
 														>Anderson</span
 													>
 												</td>
@@ -418,7 +445,7 @@
 											<tr>
 												<td>
 													Wei
-													<span data-sort-as
+													<span data-sort-as=""
 														>Zhang</span
 													>
 												</td>
@@ -428,7 +455,7 @@
 											<tr>
 												<td>
 													Sarah
-													<span data-sort-as
+													<span data-sort-as=""
 														>Brown</span
 													>
 												</td>
@@ -441,17 +468,9 @@
 							</div>
 						</tabbed-interface>
 					</div>
-					<div class="note">
-						The name column compares the marked last name first,
-						then the remaining cell text. The names stay in “First
-						Last” order on screen; no hidden duplicate name is
-						needed.
-					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Grouped Tables -->
-			<section id="grouped-tables">
+			<section class="demo-section" id="grouped-tables">
 				<h2>Grouped Tables</h2>
 				<p>
 					Add the same <code>data-table-sort-group</code> value to
@@ -460,14 +479,39 @@
 					a <code>&lt;tbody&gt;</code> to apply that value to all of
 					its rows.
 				</p>
-
-				<div class="demo-section" id="department-groups">
+				<section class="demo-section" id="department-groups">
 					<h3>Department-Grouped Employee List</h3>
 					<p>
 						This excerpt gives each employee a department key. The
 						visible department names keep that relationship clear
 						before and after sorting.
 					</p>
+					<div class="note">
+						<strong>Choosing where to define a group:</strong> Apply
+						<code>data-table-sort-group</code> to each
+						<code>&lt;tr&gt;</code> when, as in this example,
+						several departments share one
+						<code>&lt;tbody&gt;</code>. Alternatively, apply it to a
+						<code>&lt;tbody&gt;</code> to give all of that body's
+						rows the same group. A row’s value overrides the body’s.
+						Sort Score ascending: Engineering comes first because
+						Eve has the lowest score, and its other employees stay
+						beside her in score order. Descending puts Design first
+						because Grace has the highest score. Group keys don’t
+						set the department order.
+					</div>
+					<p>
+						Department names and thicker separators identify groups
+						without relying on the supplementary purple and green
+						edge accents. Neutral stripes support reading, and the
+						sorted column pairs its text and fill colors. See the
+						<a
+							href="https://github.com/aarongustafson/table-sortable/blob/main/README.md#grouped-tables"
+							>grouping reference</a
+						>
+						for precedence and body-attribute caveats.
+					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -478,25 +522,66 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Department-Grouped Employee List code 4"
 									tabindex="0"
-								><code>&lt;tbody&gt;
-  &lt;tr <mark>data-table-sort-group="engineering"</mark>&gt;
-    &lt;td&gt;Charlie Brown &lt;span class="grouped-indicator"&gt;(Engineering)&lt;/span&gt;&lt;/td&gt;
-    &lt;td&gt;85&lt;/td&gt;
-    &lt;td&gt;Active&lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr <mark>data-table-sort-group="engineering"</mark>&gt;
-    &lt;td&gt;Frank Miller &lt;span class="grouped-indicator"&gt;(Engineering)&lt;/span&gt;&lt;/td&gt;
-    &lt;td&gt;88&lt;/td&gt;
-    &lt;td&gt;On Leave&lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr <mark>data-table-sort-group="design"</mark>&gt;
-    &lt;td&gt;Alice Cooper &lt;span class="grouped-indicator"&gt;(Design)&lt;/span&gt;&lt;/td&gt;
-    &lt;td&gt;92&lt;/td&gt;
-    &lt;td&gt;Active&lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;</code></pre>
+									aria-label="Department-Grouped Employee List code 4"
+									data-language="html"
+								><code><mark>&lt;table-sortable tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Department table&quot;&gt;</mark>
+  &lt;table class=&quot;grouped-table&quot;&gt;
+    &lt;caption&gt;
+      Employee scores by department
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Score&lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr data-table-sort-group=&quot;engineering&quot;&gt;
+        &lt;td&gt;
+          Charlie Brown
+          &lt;span class=&quot;grouped-indicator&quot;&gt;(Engineering)&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;85&lt;/td&gt;
+        &lt;td&gt;Active&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr data-table-sort-group=&quot;engineering&quot;&gt;
+        &lt;td&gt;
+          Frank Miller
+          &lt;span class=&quot;grouped-indicator&quot;&gt;(Engineering)&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;88&lt;/td&gt;
+        &lt;td&gt;On Leave&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr data-table-sort-group=&quot;marketing&quot;&gt;
+        &lt;td&gt;
+          Diana Prince
+          &lt;span class=&quot;grouped-indicator&quot;&gt;(Marketing)&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;95&lt;/td&gt;
+        &lt;td&gt;Active&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+<mark>&lt;/table-sortable&gt;</mark>
+
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const table = root
+    .querySelector('.grouped-table')
+    .closest('table-sortable');
+  const applyStripes = () =&gt; {
+    table.querySelectorAll('tbody tr').forEach((row, index) =&gt; {
+      row.dataset.demoStripe = index % 2 === 0 ? 'odd' : 'even';
+    });
+  };
+  applyStripes();
+  table.addEventListener('table-sortable:sort', applyStripes);
+  return () =&gt; table.removeEventListener('table-sortable:sort', applyStripes);
+}</mark>
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -619,36 +704,9 @@
 							</div>
 						</tabbed-interface>
 					</div>
-					<div class="note">
-						<strong>Choosing where to define a group:</strong> Apply
-						<code>data-table-sort-group</code> to each
-						<code>&lt;tr&gt;</code> when, as in this example,
-						several departments share one
-						<code>&lt;tbody&gt;</code>. Alternatively, apply it to a
-						<code>&lt;tbody&gt;</code> to give all of that body's
-						rows the same group. A row’s value overrides the body’s.
-						Sort Score ascending: Engineering comes first because
-						Eve has the lowest score, and its other employees stay
-						beside her in score order. Descending puts Design first
-						because Grace has the highest score. Group keys don’t
-						set the department order.
-					</div>
-					<p>
-						Department names and thicker separators identify groups
-						without relying on the supplementary purple and green
-						edge accents. Neutral stripes support reading, and the
-						sorted column pairs its text and fill colors. See the
-						<a
-							href="https://github.com/aarongustafson/table-sortable/blob/main/README.md#grouped-tables"
-							>grouping reference</a
-						>
-						for precedence and body-attribute caveats.
-					</p>
-				</div>
+				</section>
 			</section>
-
-			<!-- Custom Labels -->
-			<section id="custom-labels">
+			<section class="demo-section" id="custom-labels">
 				<h2>Change sort descriptions</h2>
 				<p>
 					Use <code>label-sortable</code> to describe unsorted column
@@ -659,9 +717,15 @@
 					application’s vocabulary as well as another language;
 					changing <code>lang</code> alone doesn’t translate them.
 				</p>
-
-				<div class="demo-section" id="french-table">
+				<section class="demo-section" id="french-table">
 					<h3>French Localization</h3>
+					<div class="note">
+						Each sort button references the localized description
+						for its current state and next action. The active header
+						also exposes its direction through
+						<code>aria-sort</code>.
+					</div>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -672,17 +736,22 @@
 								data-label="HTML"
 							>
 								<pre
+									tabindex="0"
+									aria-label="Exemple en français — code HTML"
 									lang="fr"
 									data-language="html"
-									aria-label="Exemple en français — code HTML"
-									tabindex="0"
 								><code><mark>&lt;table-sortable
-  tabindex="0" role="region" aria-label="Tableau du personnel"
-  label-sortable="Cliquer pour trier par ordre croissant"
-  label-ascending="trié croissant. Cliquer pour trier décroissant"
-  label-descending="trié décroissant. Cliquer pour trier croissant"&gt;</mark>
+  tabindex=&quot;0&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Tableau du personnel&quot;
+  label-sortable=&quot;Cliquer pour trier par ordre croissant&quot;
+  label-ascending=&quot;trié croissant. Cliquer pour trier décroissant&quot;
+  label-descending=&quot;trié décroissant. Cliquer pour trier croissant&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Personnel&lt;/caption&gt;
+    &lt;caption&gt;
+      Personnel
+    &lt;/caption&gt;
     &lt;thead&gt;
       &lt;tr&gt;
         &lt;th&gt;Nom&lt;/th&gt;
@@ -691,9 +760,12 @@
       &lt;/tr&gt;
     &lt;/thead&gt;
     &lt;tbody&gt;
-      &lt;tr&gt;&lt;td&gt;Marie&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;Paris&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Pierre&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;td&gt;Lyon&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Sophie&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;Marseille&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Marie&lt;/td&gt;
+        &lt;td&gt;28&lt;/td&gt;
+        &lt;td&gt;Paris&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
@@ -729,6 +801,7 @@
 												<td>28</td>
 												<td>Paris</td>
 											</tr>
+											<!-- rows continue -->
 											<tr>
 												<td>Pierre</td>
 												<td>35</td>
@@ -745,56 +818,89 @@
 							</div>
 						</tabbed-interface>
 					</div>
-					<div class="note">
-						Each sort button references the localized description
-						for its current state and next action. The active header
-						also exposes its direction through
-						<code>aria-sort</code>.
-					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Event Handling -->
-			<section id="sort-events">
+			<section class="demo-section" id="sort-events">
 				<h2>Event Handling</h2>
 				<p>
 					Listen to the <code>table-sortable:sort</code> event to
 					react to sorting changes.
 				</p>
-
-				<div class="demo-section" id="sort-event-listener">
+				<section class="demo-section" id="sort-event-listener">
 					<h3>Sort Event Listener</h3>
+					<p>
+						This listener shows the latest five sorts in
+						<code>#event-messages</code>. It reads the button’s
+						name, not its hidden description, and writes plain text.
+						The result isn’t a live region: the header’s state and
+						description already communicate sorting.
+					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
-								language="javascript"
+								language="html"
 								controls="copy"
-								data-label="JavaScript"
+								data-label="HTML"
 							>
 								<pre
-									aria-label="Sort Event Listener code 6"
 									tabindex="0"
-								><code>const eventDemo = document.getElementById('event-demo');
-const eventMessages = document.getElementById('event-messages');
-let eventCount = 0;
+									aria-label="Sort Event Listener code 6"
+									data-language="html"
+								><code><mark>&lt;table-sortable
+  id=&quot;event-demo&quot;
+  tabindex=&quot;0&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Event example table&quot;
+&gt;</mark>
+  &lt;table&gt;
+    &lt;caption&gt;
+      Values for the event log
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Value&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Item C&lt;/td&gt;
+        &lt;td&gt;30&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+<mark>&lt;/table-sortable&gt;</mark>
+&lt;div id=&quot;event-log&quot;&gt;
+  &lt;strong&gt;Event Log:&lt;/strong&gt;
+  &lt;div id=&quot;event-messages&quot;&gt;
+    &lt;em&gt;Activate a column header to see events.&lt;/em&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
-  eventCount++;
-  const { column, direction, header } = <mark>event.detail</mark>;
-  const columnName = header.querySelector('button').textContent.trim();
-  const message = document.createElement('div');
-  message.textContent = `[${eventCount}] Sorted by "${columnName}" (column ${column}) in ${direction}ending order`;
-
-  if (eventMessages.querySelector('em')) {
-    eventMessages.replaceChildren();
-  }
-  eventMessages.prepend(message);
-  while (eventMessages.children.length &gt; 5) {
-    eventMessages.lastChild.remove();
-  }
-});</code></pre>
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const table = root.querySelector('#event-demo');
+  const messages = root.querySelector('#event-messages');
+  let count = 0;
+  const record = (event) =&gt; {
+    count++;
+    const { column, direction, header } = event.detail;
+    const name = header.querySelector('button').textContent.trim();
+    const message = document.createElement('div');
+    message.textContent = `[${count}] Sorted by &quot;${name}&quot; (column ${column}) in ${direction}ending order`;
+    if (messages.querySelector('em')) messages.replaceChildren();
+    messages.prepend(message);
+    while (messages.children.length &gt; 5) messages.lastChild.remove();
+  };
+  table.addEventListener('table-sortable:sort', record);
+  return () =&gt; table.removeEventListener('table-sortable:sort', record);
+}</mark>
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -819,6 +925,7 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 												<td>Item C</td>
 												<td>30</td>
 											</tr>
+											<!-- rows continue -->
 											<tr>
 												<td>Item A</td>
 												<td>10</td>
@@ -842,17 +949,9 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 							</div>
 						</tabbed-interface>
 					</div>
-					<p>
-						This listener shows the latest five sorts in
-						<code>#event-messages</code>. It reads the button’s
-						name, not its hidden description, and writes plain text.
-						The result isn’t a live region: the header’s state and
-						description already communicate sorting.
-					</p>
-				</div>
+				</section>
 			</section>
-
-			<section id="styling">
+			<section class="demo-section" id="styling">
 				<h2>Style the sort indicators</h2>
 				<p>
 					The basic table uses text arrows. To choose other
@@ -867,7 +966,7 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 					>
 					for legacy hooks and sorted-cell colors.
 				</p>
-				<div class="demo-section" id="svg-caret-table">
+				<section class="demo-section" id="svg-caret-table">
 					<h3>Use outlined and filled SVG carets</h3>
 					<p>
 						Add <code>svg-sort-indicators</code> with the rules in
@@ -877,6 +976,7 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 						Browsers without mask support retain text arrows, and
 						forced colors use outlined and filled text carets.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -887,20 +987,85 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 								data-label="HTML"
 							>
 								<pre
-									aria-label="SVG caret styling code"
 									tabindex="0"
-								><code>&lt;link rel="stylesheet" href="./styles.css"&gt;
+									aria-label="SVG caret styling code"
+									data-language="html"
+								><code>&lt;style&gt;
+<mark>@supports (mask-image: url('')) {
+  table-sortable.svg-sort-indicators thead th button::after {
+    content: '' / '';
+    inline-size: 1.25rem;
+    block-size: 1.75rem;
+    background: currentColor;
+    mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5M3 15l5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E&quot;);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+  }
 
-<mark>&lt;table-sortable class="svg-sort-indicators"
-  tabindex="0" role="region" aria-label="Employee age table"&gt;</mark>
+  table-sortable.svg-sort-indicators
+    thead
+    th[aria-sort='ascending']
+    button::after {
+    mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M2 10 8 3l6 7Z' fill='black'/%3E%3Cpath d='m3 15 5 5 5-5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E&quot;);
+  }
+
+  table-sortable.svg-sort-indicators
+    thead
+    th[aria-sort='descending']
+    button::after {
+    mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M3 9 8 4l5 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='m2 14 6 7 6-7Z' fill='black'/%3E%3C/svg%3E&quot;);
+  }
+}
+
+@media (forced-colors: active) {
+  table-sortable.svg-sort-indicators thead th[aria-sort] button::after {
+    mask-image: none;
+    background: transparent;
+    block-size: auto;
+    content: '△\A▽' / '';
+    line-height: 0.75;
+    white-space: pre;
+  }
+
+  table-sortable.svg-sort-indicators
+    thead
+    th[aria-sort='ascending']
+    button::after {
+    content: '▲\A▽' / '';
+  }
+
+  table-sortable.svg-sort-indicators
+    thead
+    th[aria-sort='descending']
+    button::after {
+    content: '△\A▼' / '';
+  }
+}</mark>
+&lt;/style&gt;
+
+<mark>&lt;table-sortable
+  class=&quot;svg-sort-indicators&quot;
+  tabindex=&quot;0&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Employee age table&quot;
+&gt;</mark>
   &lt;table&gt;
-    &lt;caption&gt;Employee ages&lt;/caption&gt;
+    &lt;caption&gt;
+      Employee ages
+    &lt;/caption&gt;
     &lt;thead&gt;
-      &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Age&lt;/th&gt;
+      &lt;/tr&gt;
     &lt;/thead&gt;
     &lt;tbody&gt;
-      &lt;tr&gt;&lt;td&gt;Charlie Brown&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Alice Cooper&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Charlie Brown&lt;/td&gt;
+        &lt;td&gt;35&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;!-- rows continue --&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
 <mark>&lt;/table-sortable&gt;</mark></code></pre>
@@ -928,6 +1093,7 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 												<td>Charlie Brown</td>
 												<td>35</td>
 											</tr>
+											<!-- rows continue -->
 											<tr>
 												<td>Alice Cooper</td>
 												<td>28</td>
@@ -938,10 +1104,8 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- API Reference -->
 			<section class="api-reference" id="api-reference">
 				<h2>API Reference</h2>
 				<p>
@@ -967,52 +1131,7 @@ eventDemo.addEventListener(<mark>'table-sortable:sort'</mark>, (event) => {
 		</footer>
 
 		<script src="../define.js" type="module"></script>
-		<script>
-			const groupedDemo = document
-				.querySelector('.grouped-table')
-				.closest('table-sortable');
-			const applyGroupedStripes = () => {
-				groupedDemo
-					.querySelectorAll('tbody tr')
-					.forEach((row, index) => {
-						row.dataset.demoStripe =
-							index % 2 === 0 ? 'odd' : 'even';
-					});
-			};
-
-			applyGroupedStripes();
-			groupedDemo.addEventListener(
-				'table-sortable:sort',
-				applyGroupedStripes,
-			);
-
-			// Event handling demo
-			const eventDemo = document.getElementById('event-demo');
-			const eventMessages = document.getElementById('event-messages');
-			let eventCount = 0;
-
-			eventDemo.addEventListener('table-sortable:sort', (event) => {
-				eventCount++;
-				const { column, direction, header } = event.detail;
-				const columnName = header
-					.querySelector('button')
-					.textContent.trim();
-
-				const message = document.createElement('div');
-				message.textContent = `[${eventCount}] Sorted by "${columnName}" (column ${column}) in ${direction}ending order`;
-
-				if (eventMessages.querySelector('em')) {
-					eventMessages.replaceChildren();
-				}
-
-				eventMessages.prepend(message);
-
-				// Keep only last 5 messages
-				while (eventMessages.children.length > 5) {
-					eventMessages.lastChild.remove();
-				}
-			});
-		</script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>
