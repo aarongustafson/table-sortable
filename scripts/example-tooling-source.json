@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/web-component-starter",
+	"revision": "de374b8e90e42c484c3d5423d7e050d24697c20a",
+	"files": {
+		"scripts/build-examples.js": "f8a367d29637c0b1d9295b92be82b406bf803c645ed622df8392ff875f5b319f",
+		"scripts/build-pages.js": "70dc1c57daaef2bc3a29ac857dbcea0a2e6d22496f19832551e0bb6cc6376602"
+	}
+}
