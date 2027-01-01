@@ -15,7 +15,11 @@ export default [
 		],
 	},
 	{
-		files: ['scripts/build-examples.js', 'scripts/build-pages.js'],
+		files: [
+			'scripts/build-examples.js',
+			'scripts/build-pages.js',
+			'share-card/*.mjs',
+		],
 		rules: {
 			'import-x/no-extraneous-dependencies': [
 				'error',
